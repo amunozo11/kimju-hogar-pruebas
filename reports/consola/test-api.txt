@@ -1,0 +1,492 @@
+﻿
+> kimju-hogar-pruebas-automatizadas@1.0.0 test:api
+> start-server-and-test server:test http://127.0.0.1:5000/__test__/health api:run
+
+1: starting server using command "npm run server:test"
+and when url "[ 'http://127.0.0.1:5000/__test__/health' ]" is responding with HTTP status code 200
+running tests using command "npm run api:run"
+
+
+> kimju-hogar-pruebas-automatizadas@1.0.0 server:test
+> node scripts/test-server.js
+
+[dotenv@17.2.3] injecting env (0) from .env -- tip: 🔐 prevent committing .env to code: https://dotenvx.com/precommit
+[Entorno] Sin archivo .env; se usan las variables del sistema.
+
+======================================================================
+  CONFIGURACION INCOMPLETA
+======================================================================
+
+  FALTAN (arranca, pero algo no va a funcionar):
+    PANEL_API_URL      A dónde se reportan las ventas.
+    EMAIL_USER         Remitente de los correos de confirmación.
+======================================================================
+
+Configuring static uploads directory: C:\Users\PubliArt\Desktop\kimju-hogar-pruebas\scripts\seed\uploads
+[BD] Conectado a MongoDB
+[test-server] API de pruebas en http://127.0.0.1:5000/api (MongoDB en memoria mongodb://127.0.0.1:27018/kimju_pruebas)
+
+> kimju-hogar-pruebas-automatizadas@1.0.0 api:run
+> npm run api:crud && npm run api:ddt
+
+
+> kimju-hogar-pruebas-automatizadas@1.0.0 api:crud
+> node scripts/run-newman.js crud
+
+newman
+
+Kimju Hogar - API REST
+
+□ 01 Autenticacion
+└ Login administrador
+  POST http://127.0.0.1:5000/api/auth/login [200 OK, 483B, 106ms]
+  √  [Rendimiento] POST responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 200
+  √  Content-Type es application/json
+  √  La respuesta cumple el contrato {token}
+  ┌
+  │ `Using "atob" is deprecated. Use "require('atob')" ins
+  │ tead.`
+  └
+  √  El token es un JWT de 3 partes con rol admin
+
+└ Login cliente
+  POST http://127.0.0.1:5000/api/auth/login [200 OK, 481B, 68ms]
+  √  [Rendimiento] POST responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 200
+  √  Content-Type es application/json
+  ┌
+  │ `Using "atob" is deprecated. Use "require('atob')" ins
+  │ tead.`
+  └
+  √  Devuelve un token de cliente (rol user)
+
+└ Registro de cliente nuevo
+  POST http://127.0.0.1:5000/api/auth/register [200 OK, 481B, 71ms]
+  √  [Rendimiento] POST responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 200
+  √  Content-Type es application/json
+  √  El registro devuelve un token valido
+
+└ Perfil del cliente autenticado
+  GET http://127.0.0.1:5000/api/users/profile [200 OK, 495B, 5ms]
+  √  [Rendimiento] GET responde en menos de 500 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 200
+  √  Content-Type es application/json
+  √  El perfil cumple el contrato y NO expone la contrasena
+  √  El perfil corresponde al cliente que inicio sesion
+
+□ 02 Productos (CRUD admin)
+└ Listar catalogo publico
+  GET http://127.0.0.1:5000/api/products [200 OK, 3.33kB, 6ms]
+  √  [Rendimiento] GET responde en menos de 500 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 200
+  √  Content-Type es application/json
+  √  Devuelve un arreglo con productos
+  √  Solo muestra productos de Kimju Hogar con stock
+  √  No muestra el producto agotado ni el inactivo
+  √  El catalogo no se guarda en cache (Cache-Control: no-store)
+
+└ Crear producto
+  POST http://127.0.0.1:5000/api/products [201 Created, 693B, 6ms]
+  √  [Rendimiento] POST responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 201
+  √  Content-Type es application/json
+  √  El producto creado cumple el contrato
+  √  Convierte las variaciones separadas por coma en un arreglo
+  √  Construye la URL absoluta de la imagen
+
+└ Consultar producto creado
+  GET http://127.0.0.1:5000/api/products/6b06f341a9d88cc9aaa9af1e [200 OK, 713B, 3ms]
+  √  [Rendimiento] GET responde en menos de 500 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 200
+  √  Content-Type es application/json
+  √  Cumple el contrato de producto
+  √  Devuelve el mismo producto creado
+
+└ Actualizar precio y stock
+  PUT http://127.0.0.1:5000/api/products/6b06f341a9d88cc9aaa9af1e [200 OK, 688B, 16ms]
+  √  [Rendimiento] PUT responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 200
+  √  Content-Type es application/json
+  √  Actualiza el precio
+  √  Actualiza el stock
+  √  Conserva el nombre que no se envio
+
+└ Productos similares
+  GET http://127.0.0.1:5000/api/products/6b06f341a9d88cc9aaa9af1e/similar [200 OK, 1.17kB, 4ms]
+  √  [Rendimiento] GET responde en menos de 500 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 200
+  √  Content-Type es application/json
+  √  Devuelve como maximo 4 sugerencias
+  √  No se sugiere a si mismo
+
+└ Eliminar producto
+  DELETE http://127.0.0.1:5000/api/products/6b06f341a9d88cc9aaa9af1e [200 OK, 296B, 5ms]
+  √  [Rendimiento] DELETE responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 200
+  √  Content-Type es application/json
+  √  Confirma la eliminacion
+
+└ Consultar producto eliminado
+  GET http://127.0.0.1:5000/api/products/6b06f341a9d88cc9aaa9af1e [404 Not Found, 326B, 3ms]
+  √  [Rendimiento] GET responde en menos de 500 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 404
+  √  Content-Type es application/json
+  √  Informa que el producto no existe
+
+□ 03 Categorias (CRUD admin)
+└ Crear categoria
+  POST http://127.0.0.1:5000/api/categories Request to create category: Jardin Newman 1795617602433
+[201 Created, 519B, 3ms]
+  √  [Rendimiento] POST responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 201
+  √  Content-Type es application/json
+  √  La categoria cumple el contrato
+  √  Genera el slug en minusculas y con guiones
+
+└ Listar categorias con productos
+  GET http://127.0.0.1:5000/api/categories [200 OK, 1.03kB, 6ms]
+  √  [Rendimiento] GET responde en menos de 500 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 200
+  √  Content-Type es application/json
+  √  Incluye las categorias sembradas con su conteo
+  √  Oculta la categoria nueva porque aun no tiene productos
+
+└ Renombrar categoria
+  PUT http://127.0.0.1:5000/api/categories/6b06f342a9d88cc9aaa9af2b [200 OK, 518B, 8ms]
+  √  [Rendimiento] PUT responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 200
+  √  Content-Type es application/json
+  √  Actualiza el nombre
+  √  Regenera el slug a partir del nuevo nombre
+
+└ Eliminar categoria
+  DELETE http://127.0.0.1:5000/api/categories/6b06f342a9d88cc9aaa9af2b [200 OK, 327B, 9ms]
+  √  [Rendimiento] DELETE responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 200
+  √  Content-Type es application/json
+  √  Indica que los productos pasan a General
+
+□ 04 Ordenes
+└ Crear orden como cliente
+  POST http://127.0.0.1:5000/api/orders [201 Created, 1.08kB, 6ms]
+  √  [Rendimiento] POST responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 201
+  √  Content-Type es application/json
+  √  La orden cumple el contrato
+  √  Normaliza el medio de pago a WOMPI
+  √  El servidor calcula el total (productos + envio)
+  √  La orden nace pendiente y sin pagar
+
+└ Mis ordenes
+  GET http://127.0.0.1:5000/api/orders/myorders [200 OK, 1.07kB, 4ms]
+  √  [Rendimiento] GET responde en menos de 500 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 200
+  √  Content-Type es application/json
+  √  Incluye la orden recien creada
+
+└ Consultar orden propia
+  GET http://127.0.0.1:5000/api/orders/6b06f342a9d88cc9aaa9af3b [200 OK, 1.13kB, 7ms]
+  √  [Rendimiento] GET responde en menos de 500 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 200
+  √  Content-Type es application/json
+  √  Devuelve la orden con el usuario poblado
+
+└ Registrar pago manual (admin)
+  PUT http://127.0.0.1:5000/api/orders/6b06f342a9d88cc9aaa9af3b/pay [EMAIL] Sending Order to cliente@kimju.test
+[EMAIL] No hay destinatario para el aviso de venta (ADMIN_EMAIL / EMAIL_USER).
+[PanelSync] PANEL_API_URL o SYNC_SECRET sin configurar. Venta no sincronizada.
+[Fulfillment] Orden 6b06f342a9d88cc9aaa9af3b completada con MANUAL.
+[200 OK, 1.25kB, 27ms]
+  √  [Rendimiento] PUT responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 200
+  √  Content-Type es application/json
+  √  La orden queda pagada y en proceso
+  √  Registra el medio MANUAL
+
+└ Stock descontado tras el pago
+  GET http://127.0.0.1:5000/api/products/6b06f33ca9d88cc9aaa9af0b [200 OK, 724B, 3ms]
+  √  [Rendimiento] GET responde en menos de 500 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 200
+  √  Content-Type es application/json
+  √  El stock de la taza bajo en 2 unidades
+
+└ Marcar orden entregada (admin)
+  PUT http://127.0.0.1:5000/api/orders/6b06f342a9d88cc9aaa9af3b/status [200 OK, 1.29kB, 4ms]
+  √  [Rendimiento] PUT responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 200
+  √  Content-Type es application/json
+  √  Marca la orden como entregada con fecha
+
+□ 05 Negativos
+└ 400 - Orden sin productos
+  POST http://127.0.0.1:5000/api/orders [400 Bad Request, 317B, 2ms]
+  √  [Rendimiento] POST responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 400
+  √  Content-Type es application/json
+  √  Explica que la orden no tiene productos
+
+└ 400 - Medio de pago inexistente
+  POST http://127.0.0.1:5000/api/orders [400 Bad Request, 358B, 3ms]
+  √  [Rendimiento] POST responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 400
+  √  Content-Type es application/json
+  √  Lista los medios de pago validos
+
+└ 400 - Registro sin contrasena (DEF-02)
+  POST http://127.0.0.1:5000/api/auth/register [400 Bad Request, 330B, 2ms]
+  √  [Rendimiento] POST responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 400
+  √  Content-Type es application/json
+  √  Rechaza el registro sin contrasena con un mensaje claro
+
+└ 400 - Login sin contrasena (DEF-03)
+  POST http://127.0.0.1:5000/api/auth/login [400 Bad Request, 322B, 2ms]
+  √  [Rendimiento] POST responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 400
+  √  Content-Type es application/json
+  √  Rechaza el login incompleto con un mensaje claro
+
+└ 400 - Categoria duplicada
+  POST http://127.0.0.1:5000/api/categories Request to create category: Cocina
+Error creating category: MongoServerError: E11000 duplicate key error collection: kimju_pruebas.categories index: name_1 dup key: { name: "Cocina" }
+    at InsertOneOperation.handleOk (C:\Users\PubliArt\Desktop\kimju-hogar-pruebas\backend\node_modules\mongodb\lib\operations\insert.js:51:19)
+    at tryOperation (C:\Users\PubliArt\Desktop\kimju-hogar-pruebas\backend\node_modules\mongodb\lib\operations\execute_operation.js:216:34)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async executeOperation (C:\Users\PubliArt\Desktop\kimju-hogar-pruebas\backend\node_modules\mongodb\lib\operations\execute_operation.js:80:16)
+    at async Collection.insertOne (C:\Users\PubliArt\Desktop\kimju-hogar-pruebas\backend\node_modules\mongodb\lib\collection.js:154:16)
+    at async model.$__save (C:\Users\PubliArt\Desktop\kimju-hogar-pruebas\backend\node_modules\mongoose\lib\model.js:398:16)
+    at async model.save (C:\Users\PubliArt\Desktop\kimju-hogar-pruebas\backend\node_modules\mongoose\lib\model.js:609:5)
+    at async exports.createCategory (C:\Users\PubliArt\Desktop\kimju-hogar-pruebas\backend\controllers\categoryController.js:53:9) {
+  errorLabelSet: Set(0) {},
+  errorResponse: {
+    index: 0,
+    code: 11000,
+    errmsg: 'E11000 duplicate key error collection: kimju_pruebas.categories index: name_1 dup key: { name: "Cocina" }',
+    keyPattern: { name: 1 },
+    keyValue: { name: 'Cocina' }
+  },
+  index: 0,
+  code: 11000,
+  keyPattern: { name: 1 },
+  keyValue: { name: 'Cocina' }
+}
+[400 Bad Request, 314B, 10ms]
+  √  [Rendimiento] POST responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 400
+  √  Content-Type es application/json
+  √  Informa que la categoria ya existe
+
+└ 401 - Perfil sin token
+  GET http://127.0.0.1:5000/api/users/profile [401 Unauthorized, 317B, 1ms]
+  √  [Rendimiento] GET responde en menos de 500 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 401
+  √  Content-Type es application/json
+  √  Indica que falta el token
+
+└ 401 - Token alterado
+  GET http://127.0.0.1:5000/api/orders/myorders [401 Unauthorized, 305B, 1ms]
+  √  [Rendimiento] GET responde en menos de 500 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 401
+  √  Content-Type es application/json
+  √  Rechaza el token manipulado
+
+└ 403 - Cliente lista todas las ordenes
+  GET http://127.0.0.1:5000/api/orders [403 Forbidden, 310B, 2ms]
+  √  [Rendimiento] GET responde en menos de 500 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 403
+  √  Content-Type es application/json
+  √  Solo un admin puede ver todas las ordenes
+
+└ 403 - Cliente crea un producto (DEF-01)
+  POST http://127.0.0.1:5000/api/products [403 Forbidden, 310B, 2ms]
+  √  [Rendimiento] POST responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 403
+  √  Content-Type es application/json
+  √  Un cliente no puede modificar el catalogo
+
+└ 403 - Cliente borra una categoria (DEF-01)
+  DELETE http://127.0.0.1:5000/api/categories/6b06f342a9d88cc9aaa9af2b [403 Forbidden, 310B, 2ms]
+  √  [Rendimiento] DELETE responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 403
+  √  Content-Type es application/json
+
+└ 404 - Producto inexistente
+  GET http://127.0.0.1:5000/api/products/000000000000000000000000 [404 Not Found, 326B, 2ms]
+  √  [Rendimiento] GET responde en menos de 500 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 404
+  √  Content-Type es application/json
+  √  Informa que el producto no existe
+
+└ 404 - Orden inexistente
+  GET http://127.0.0.1:5000/api/orders/000000000000000000000000 [404 Not Found, 303B, 3ms]
+  √  [Rendimiento] GET responde en menos de 500 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 404
+  √  Content-Type es application/json
+  √  Informa que la orden no existe
+
+└ 409 - Comprar mas unidades que el stock
+  POST http://127.0.0.1:5000/api/orders [409 Conflict, 468B, 3ms]
+  √  [Rendimiento] POST responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 409
+  √  Content-Type es application/json
+  √  Explica cuantas unidades quedan
+  √  Detalla el producto no disponible
+
+└ 410 - Newsletter retirado
+  POST http://127.0.0.1:5000/api/newsletter [Newsletter] Intento de uso de la ruta retirada desde 127.0.0.1
+[410 Gone, 324B, 1ms]
+  √  [Rendimiento] POST responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Codigo de estado 410
+  √  Content-Type es application/json
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                35 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                70 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                39 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │               192 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 3.4s                                       │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 13.04kB (approx)                          │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 11ms [min: 1ms, max: 106ms, s.d.: 22ms] │
+└────────────────────────────────────────────────────────────────┘
+
+> kimju-hogar-pruebas-automatizadas@1.0.0 api:ddt
+> node scripts/run-newman.js ddt
+
+newman
+
+Kimju Hogar - Login DDT
+
+Iteration 1/6
+
+→ Login con datos de {{caso}}
+  POST http://127.0.0.1:5000/api/auth/login [200 OK, 483B, 97ms]
+  √  [Rendimiento] POST responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Admin valido: responde 200
+  √  Admin valido: Content-Type JSON
+  ┌
+  │ `Using "atob" is deprecated. Use "require('atob')" ins
+  │ tead.`
+  └
+  √  Admin valido: entrega token con el rol admin
+
+Iteration 2/6
+
+→ Login con datos de {{caso}}
+  POST http://127.0.0.1:5000/api/auth/login [200 OK, 481B, 71ms]
+  √  [Rendimiento] POST responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Cliente valido: responde 200
+  √  Cliente valido: Content-Type JSON
+  ┌
+  │ `Using "atob" is deprecated. Use "require('atob')" ins
+  │ tead.`
+  └
+  √  Cliente valido: entrega token con el rol user
+
+Iteration 3/6
+
+→ Login con datos de {{caso}}
+  POST http://127.0.0.1:5000/api/auth/login [400 Bad Request, 305B, 70ms]
+  √  [Rendimiento] POST responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Contrasena incorrecta: responde 400
+  √  Contrasena incorrecta: Content-Type JSON
+  √  Contrasena incorrecta: no entrega token y responde 'Invalid Credentials'
+
+Iteration 4/6
+
+→ Login con datos de {{caso}}
+  POST http://127.0.0.1:5000/api/auth/login [400 Bad Request, 305B, 3ms]
+  √  [Rendimiento] POST responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Correo no registrado: responde 400
+  √  Correo no registrado: Content-Type JSON
+  √  Correo no registrado: no entrega token y responde 'Invalid Credentials'
+
+Iteration 5/6
+
+→ Login con datos de {{caso}}
+  POST http://127.0.0.1:5000/api/auth/login [400 Bad Request, 305B, 2ms]
+  √  [Rendimiento] POST responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Correo en mayusculas: responde 400
+  √  Correo en mayusculas: Content-Type JSON
+  √  Correo en mayusculas: no entrega token y responde 'Invalid Credentials'
+
+Iteration 6/6
+
+→ Login con datos de {{caso}}
+  POST http://127.0.0.1:5000/api/auth/login [400 Bad Request, 305B, 71ms]
+  √  [Rendimiento] POST responde en menos de 1000 ms
+  √  [Robustez] La API no responde 5xx
+  √  Contrasena vacia: responde 400
+  √  Contrasena vacia: Content-Type JSON
+  √  Contrasena vacia: no entrega token y responde 'Invalid Credentials'
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                6 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │                6 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               12 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                0 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               30 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 804ms                                     │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 544B (approx)                            │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 52ms [min: 2ms, max: 97ms, s.d.: 36ms] │
+└───────────────────────────────────────────────────────────────┘

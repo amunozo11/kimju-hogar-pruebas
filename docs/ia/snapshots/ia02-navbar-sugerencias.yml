@@ -1,0 +1,39 @@
+- navigation:
+  - text: 🎁 Bienvenidos a Kimju Hogar 🎀
+  - link "Kimju Hogar ✨ KimjuHogar":
+    - /url: /
+    - img "Kimju Hogar"
+    - text: ✨ KimjuHogar
+  - link "Inicio":
+    - /url: /
+    - img
+    - text: Inicio
+  - link "Tienda":
+    - /url: /shop
+  - link "Nosotros":
+    - /url: /about
+  - link "Contacto":
+    - /url: /contact
+  - combobox "Categoría de búsqueda":
+    - option "Todas" [selected]
+    - option "Baño"
+    - option "Cocina"
+    - option "Decoración"
+    - option "Organización"
+  - img
+  - textbox "Buscar productos":
+    - /placeholder: Buscar cositas...
+    - text: taz
+  - paragraph: Sugerencias
+  - link "Taza Kawaii Gatito Taza Kawaii Gatito $25,000":
+    - /url: /product/6b06f1b00811f5f0c02a7afe
+    - img "Taza Kawaii Gatito"
+    - paragraph: Taza Kawaii Gatito
+    - paragraph: $25,000
+  - link "Ver todos los resultados":
+    - /url: /shop?search=taz&category=All
+  - link "Ingresar":
+    - /url: /login
+  - button "Abrir carrito, 0 productos":
+    - img
+    - text: "0"

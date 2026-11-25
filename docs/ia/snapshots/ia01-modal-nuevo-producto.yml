@@ -1,0 +1,29 @@
+- dialog "Nuevo Producto":
+  - button "Cerrar formulario de producto":
+    - img
+  - heading "Nuevo Producto" [level=2]
+  - paragraph: Completa los detalles de tu cosita maravillosa.
+  - text: Nombre
+  - textbox "Nombre"
+  - text: Precio
+  - spinbutton "Precio"
+  - text: Categoría
+  - combobox "Categoría":
+    - option "Seleccionar..." [selected]
+    - option "Baño"
+    - option "Cocina"
+    - option "Decoración"
+    - option "Organización"
+  - text: Stock
+  - spinbutton "Stock"
+  - text: Descripción
+  - textbox "Descripción"
+  - text: Descuento (%)
+  - spinbutton
+  - text: Variaciones
+  - textbox "Variaciones":
+    - /placeholder: "Ej: Rojo, Azul"
+  - text: Imagen Principal
+  - textbox "URL de la imagen"
+  - text: Subir Galería de Imágenes (Opcional) + Añadir Imágenes
+  - button "Crear Producto"

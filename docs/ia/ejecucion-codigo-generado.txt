@@ -1,0 +1,70 @@
+﻿
+Running 3 tests using 1 worker
+
+(node:27488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 docs\ia\generado\ia01-admin-crea-producto.spec.js:6:1 › admin crea un producto y aparece en la tienda (8.2s)
+(node:20956) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 docs\ia\generado\ia02-busqueda-sugerencias.spec.js:5:3 › Buscador de la barra de navegacion › muestra sugerencias y abre el detalle del producto elegido (6.7s)
+(node:26120) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 docs\ia\generado\ia02-busqueda-sugerencias.spec.js:20:3 › Buscador de la barra de navegacion › encuentra productos aunque se escriban sin tilde (729ms)
+
+
+  1) docs\ia\generado\ia01-admin-crea-producto.spec.js:6:1 › admin crea un producto y aparece en la tienda 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('row').filter({ hasText: 'Portavelas Estrella IA' })
+    Expected substring: "$18,000"
+    Received string:    "Portavelas Estrella IA$18.0006 un.Decoración"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByRole('row').filter({ hasText: 'Portavelas Estrella IA' }) with timeout 5000ms
+      - waiting for getByRole('row').filter({ hasText: 'Portavelas Estrella IA' })
+        14 × locator resolved to <tr class="border-b border-gray-50 hover:bg-pink-50/50 transition-colors">…</tr>
+           - unexpected value "Portavelas Estrella IA$18.0006 un.Decoración"
+
+
+      23 |   const fila = page.getByRole('row').filter({ hasText: producto.nombre });
+      24 |   await expect(fila).toBeVisible();
+    > 25 |   await expect(fila).toContainText('$18,000');
+         |                      ^
+      26 |
+      27 |   await page.goto('/shop');
+      28 |   await expect(page.getByText(producto.nombre)).toBeVisible();
+        at C:\Users\PubliArt\Desktop\kimju-hogar-pruebas\docs\ia\generado\ia01-admin-crea-producto.spec.js:25:22
+
+    Error Context: test-results\ia-generado\ia01-admin-crea-producto-a-1de34-ucto-y-aparece-en-la-tienda\error-context.md
+
+  2) docs\ia\generado\ia02-busqueda-sugerencias.spec.js:5:3 › Buscador de la barra de navegacion › muestra sugerencias y abre el detalle del producto elegido 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('$25,000')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('$25,000') with timeout 5000ms
+      - waiting for getByText('$25,000')
+
+
+      15 |     await expect(page).toHaveURL(/\/product\//);
+      16 |     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Taza Kawaii Gatito');
+    > 17 |     await expect(page.getByText('$25,000')).toBeVisible();
+         |                                             ^
+      18 |   });
+      19 |
+      20 |   test('encuentra productos aunque se escriban sin tilde', async ({ page }) => {
+        at C:\Users\PubliArt\Desktop\kimju-hogar-pruebas\docs\ia\generado\ia02-busqueda-sugerencias.spec.js:17:45
+
+    Error Context: test-results\ia-generado\ia02-busqueda-sugerencias--a0520-etalle-del-producto-elegido\error-context.md
+
+  2 failed
+    docs\ia\generado\ia01-admin-crea-producto.spec.js:6:1 › admin crea un producto y aparece en la tienda 
+    docs\ia\generado\ia02-busqueda-sugerencias.spec.js:5:3 › Buscador de la barra de navegacion › muestra sugerencias y abre el detalle del producto elegido 
+  1 passed (17.1s)

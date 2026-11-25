@@ -1,0 +1,126 @@
+<testsuites id="" name="" tests="43" failures="0" skipped="0" errors="0" time="126.109521">
+<testsuite name="setup\auth.setup.js" timestamp="2026-11-25T14:52:43.943Z" hostname="setup" tests="3" failures="0" skipped="0" time="4.514" errors="0">
+<testcase name="reiniciar la base de pruebas con los datos semilla" classname="setup\auth.setup.js" time="0.205">
+</testcase>
+<testcase name="guardar la sesion de cliente" classname="setup\auth.setup.js" time="2.267">
+</testcase>
+<testcase name="guardar la sesion de admin" classname="setup\auth.setup.js" time="2.042">
+</testcase>
+</testsuite>
+<testsuite name="tests\autenticacion.spec.js" timestamp="2026-11-25T14:52:43.943Z" hostname="chromium" tests="9" failures="0" skipped="0" time="14.402" errors="0">
+<testcase name="Autenticacion › CP-01 un cliente registrado inicia sesion y ve su inicial en la barra" classname="tests\autenticacion.spec.js" time="2.038">
+</testcase>
+<testcase name="Autenticacion › CP-02 login rechazado con contraseña incorrecta (negativo, DDT)" classname="tests\autenticacion.spec.js" time="1.905">
+</testcase>
+<testcase name="Autenticacion › CP-02 login rechazado con correo no registrado (negativo, DDT)" classname="tests\autenticacion.spec.js" time="1.876">
+</testcase>
+<testcase name="Autenticacion › CP-02 login rechazado con correo en mayúsculas (negativo, DDT)" classname="tests\autenticacion.spec.js" time="1.849">
+</testcase>
+<testcase name="Autenticacion › CP-03 un visitante crea una cuenta y queda con la sesion iniciada" classname="tests\autenticacion.spec.js" time="1.576">
+</testcase>
+<testcase name="Autenticacion › CP-04 el registro muestra error si las contrasenas no coinciden (negativo)" classname="tests\autenticacion.spec.js" time="1.346">
+</testcase>
+<testcase name="Autenticacion › CP-05 un visitante sin sesion es enviado al login al abrir el checkout (negativo)" classname="tests\autenticacion.spec.js" time="1.053">
+</testcase>
+<testcase name="Autenticacion › con sesion de cliente › CP-06 un cliente no puede entrar al panel de administracion (negativo)" classname="tests\autenticacion.spec.js" time="1.038">
+</testcase>
+<testcase name="Autenticacion › con sesion de cliente › CP-07 cerrar sesion devuelve la barra al estado de visitante" classname="tests\autenticacion.spec.js" time="1.721">
+</testcase>
+</testsuite>
+<testsuite name="tests\carrito.spec.js" timestamp="2026-11-25T14:52:43.943Z" hostname="chromium" tests="3" failures="0" skipped="0" time="9.646" errors="0">
+<testcase name="Carrito de compras › CP-12 agregar un producto con variacion y cantidad desde el detalle" classname="tests\carrito.spec.js" time="2.503">
+</testcase>
+<testcase name="Carrito de compras › CP-13 cambiar cantidades y eliminar productos recalcula el subtotal" classname="tests\carrito.spec.js" time="3.978">
+</testcase>
+<testcase name="Carrito de compras › con sesion de cliente › CP-14 un cliente autenticado llega al checkout con su pedido y sus datos precargados" classname="tests\carrito.spec.js" time="3.165">
+</testcase>
+</testsuite>
+<testsuite name="tests\catalogo.spec.js" timestamp="2026-11-25T14:52:43.943Z" hostname="chromium" tests="4" failures="0" skipped="0" time="6.06" errors="0">
+<testcase name="Catalogo › CP-08 la tienda solo muestra productos activos, con stock y de Kimju Hogar" classname="tests\catalogo.spec.js" time="1.01">
+</testcase>
+<testcase name="Catalogo › CP-09 filtrar por la categoria Cocina deja solo productos de cocina" classname="tests\catalogo.spec.js" time="1.803">
+</testcase>
+<testcase name="Catalogo › CP-10 una busqueda sin coincidencias muestra el estado vacio y permite volver al catalogo (negativo)" classname="tests\catalogo.spec.js" time="1.386">
+</testcase>
+<testcase name="Catalogo › CP-11 el detalle muestra el precio con descuento y las unidades disponibles" classname="tests\catalogo.spec.js" time="1.861">
+</testcase>
+</testsuite>
+<testsuite name="tests\autenticacion.spec.js" timestamp="2026-11-25T14:52:43.943Z" hostname="msedge" tests="9" failures="0" skipped="0" time="17.009" errors="0">
+<testcase name="Autenticacion › CP-01 un cliente registrado inicia sesion y ve su inicial en la barra" classname="tests\autenticacion.spec.js" time="2.548">
+</testcase>
+<testcase name="Autenticacion › CP-02 login rechazado con contraseña incorrecta (negativo, DDT)" classname="tests\autenticacion.spec.js" time="1.965">
+</testcase>
+<testcase name="Autenticacion › CP-02 login rechazado con correo no registrado (negativo, DDT)" classname="tests\autenticacion.spec.js" time="1.942">
+</testcase>
+<testcase name="Autenticacion › CP-02 login rechazado con correo en mayúsculas (negativo, DDT)" classname="tests\autenticacion.spec.js" time="2.068">
+</testcase>
+<testcase name="Autenticacion › CP-03 un visitante crea una cuenta y queda con la sesion iniciada" classname="tests\autenticacion.spec.js" time="1.933">
+</testcase>
+<testcase name="Autenticacion › CP-04 el registro muestra error si las contrasenas no coinciden (negativo)" classname="tests\autenticacion.spec.js" time="1.997">
+</testcase>
+<testcase name="Autenticacion › CP-05 un visitante sin sesion es enviado al login al abrir el checkout (negativo)" classname="tests\autenticacion.spec.js" time="1.221">
+</testcase>
+<testcase name="Autenticacion › con sesion de cliente › CP-06 un cliente no puede entrar al panel de administracion (negativo)" classname="tests\autenticacion.spec.js" time="1.315">
+</testcase>
+<testcase name="Autenticacion › con sesion de cliente › CP-07 cerrar sesion devuelve la barra al estado de visitante" classname="tests\autenticacion.spec.js" time="2.02">
+</testcase>
+</testsuite>
+<testsuite name="tests\carrito.spec.js" timestamp="2026-11-25T14:52:43.943Z" hostname="msedge" tests="3" failures="0" skipped="0" time="11.516" errors="0">
+<testcase name="Carrito de compras › CP-12 agregar un producto con variacion y cantidad desde el detalle" classname="tests\carrito.spec.js" time="2.62">
+</testcase>
+<testcase name="Carrito de compras › CP-13 cambiar cantidades y eliminar productos recalcula el subtotal" classname="tests\carrito.spec.js" time="4.824">
+</testcase>
+<testcase name="Carrito de compras › con sesion de cliente › CP-14 un cliente autenticado llega al checkout con su pedido y sus datos precargados" classname="tests\carrito.spec.js" time="4.072">
+</testcase>
+</testsuite>
+<testsuite name="tests\catalogo.spec.js" timestamp="2026-11-25T14:52:43.943Z" hostname="msedge" tests="4" failures="0" skipped="0" time="7.379" errors="0">
+<testcase name="Catalogo › CP-08 la tienda solo muestra productos activos, con stock y de Kimju Hogar" classname="tests\catalogo.spec.js" time="1.155">
+</testcase>
+<testcase name="Catalogo › CP-09 filtrar por la categoria Cocina deja solo productos de cocina" classname="tests\catalogo.spec.js" time="2.027">
+</testcase>
+<testcase name="Catalogo › CP-10 una busqueda sin coincidencias muestra el estado vacio y permite volver al catalogo (negativo)" classname="tests\catalogo.spec.js" time="2.076">
+</testcase>
+<testcase name="Catalogo › CP-11 el detalle muestra el precio con descuento y las unidades disponibles" classname="tests\catalogo.spec.js" time="2.121">
+</testcase>
+</testsuite>
+<testsuite name="ia\admin-crea-producto.spec.js" timestamp="2026-11-25T14:52:43.943Z" hostname="ia" tests="1" failures="0" skipped="0" time="4.309" errors="0">
+<testcase name="IA-01 Gestion de catalogo desde el panel › IA-01 el admin crea un producto y queda visible en el panel y en la tienda" classname="ia\admin-crea-producto.spec.js" time="4.309">
+</testcase>
+</testsuite>
+<testsuite name="ia\busqueda-sugerencias.spec.js" timestamp="2026-11-25T14:52:43.943Z" hostname="ia" tests="2" failures="0" skipped="0" time="12.653" errors="0">
+<testcase name="IA-02 Autocompletado del buscador de la barra › IA-02a escribir &quot;taz&quot; sugiere la taza y lleva a su detalle" classname="ia\busqueda-sugerencias.spec.js" time="1.769">
+</testcase>
+<testcase name="IA-02 Autocompletado del buscador de la barra › IA-02b la busqueda sin tilde sugiere &quot;Lámpara Luna LED&quot; (DEF-05)" classname="ia\busqueda-sugerencias.spec.js" time="10.884">
+<properties>
+<property name="fail" value="DEF-05 abierto: la API busca con $regex sensible a tildes; &quot;lampara&quot; devuelve 0 resultados.">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\busqueda-sugerencias-IA-02-fc259-re-Lámpara-Luna-LED-DEF-05--ia\error-context.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="a11y\accesibilidad.spec.js" timestamp="2026-11-25T14:52:43.943Z" hostname="a11y" tests="5" failures="0" skipped="0" time="12.701" errors="0">
+<testcase name="Accesibilidad (axe-core) › A11Y-01 pagina de inicio sin violaciones criticas o serias" classname="a11y\accesibilidad.spec.js" time="1.917">
+</testcase>
+<testcase name="Accesibilidad (axe-core) › A11Y-02 tienda sin violaciones criticas o serias" classname="a11y\accesibilidad.spec.js" time="1.968">
+</testcase>
+<testcase name="Accesibilidad (axe-core) › A11Y-03 inicio de sesion sin violaciones criticas o serias" classname="a11y\accesibilidad.spec.js" time="1.739">
+</testcase>
+<testcase name="Accesibilidad (axe-core) › A11Y-04 detalle de producto sin violaciones criticas o serias" classname="a11y\accesibilidad.spec.js" time="2.406">
+</testcase>
+<testcase name="Accesibilidad (axe-core) › A11Y-05 el contraste de color cumple WCAG AA en las 4 paginas (DEF-04)" classname="a11y\accesibilidad.spec.js" time="4.671">
+<properties>
+<property name="fail" value="DEF-04 abierto: la paleta rosa/gris de la marca no alcanza 4.5:1. Ver docs/defectos.md">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\accesibilidad-Accesibilida-977b2-AA-en-las-4-paginas-DEF-04--a11y\error-context.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

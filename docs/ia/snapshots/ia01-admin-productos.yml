@@ -1,0 +1,132 @@
+- main:
+  - img
+  - heading "Panel Administrativo" [level=1]
+  - paragraph: Gestiona tu tienda con estilo. ✨
+  - button "Resumen"
+  - button "Products"
+  - button "Users"
+  - button "Categories"
+  - button "Orders"
+  - button:
+    - img
+  - img
+  - textbox "Buscar producto..."
+  - img
+  - combobox:
+    - option "Todas" [selected]
+    - option "Cocina"
+    - option "Decoración"
+    - option "Organización"
+    - option "Baño"
+  - button "Nuevo Producto":
+    - img
+    - text: Nuevo Producto
+  - img
+  - heading "Carga Masiva" [level=4]
+  - button "Descargar Plantilla CSV"
+  - button "Choose File"
+  - table:
+    - rowgroup:
+      - row "Producto Precio Stock Cat Acciones":
+        - columnheader "Producto"
+        - columnheader "Precio"
+        - columnheader "Stock"
+        - columnheader "Cat"
+        - columnheader "Acciones"
+    - rowgroup:
+      - row "Taza Kawaii Gatito $25,000 12 un. Cocina Editar Taza Kawaii Gatito Eliminar Taza Kawaii Gatito":
+        - cell "Taza Kawaii Gatito":
+          - img
+          - text: Taza Kawaii Gatito
+        - cell "$25,000"
+        - cell "12 un."
+        - cell "Cocina"
+        - cell "Editar Taza Kawaii Gatito Eliminar Taza Kawaii Gatito":
+          - button "Editar Taza Kawaii Gatito":
+            - img
+          - button "Eliminar Taza Kawaii Gatito":
+            - img
+      - row "Set de Frascos Herméticos $48,000 8 un. Cocina Editar Set de Frascos Herméticos Eliminar Set de Frascos Herméticos":
+        - cell "Set de Frascos Herméticos":
+          - img
+          - text: Set de Frascos Herméticos
+        - cell "$48,000"
+        - cell "8 un."
+        - cell "Cocina"
+        - cell "Editar Set de Frascos Herméticos Eliminar Set de Frascos Herméticos":
+          - button "Editar Set de Frascos Herméticos":
+            - img
+          - button "Eliminar Set de Frascos Herméticos":
+            - img
+      - row "Lámpara Luna LED $65,000 5 un. Decoración Editar Lámpara Luna LED Eliminar Lámpara Luna LED":
+        - cell "Lámpara Luna LED":
+          - img
+          - text: Lámpara Luna LED
+        - cell "$65,000"
+        - cell "5 un."
+        - cell "Decoración"
+        - cell "Editar Lámpara Luna LED Eliminar Lámpara Luna LED":
+          - button "Editar Lámpara Luna LED":
+            - img
+          - button "Eliminar Lámpara Luna LED":
+            - img
+      - row "Cojín Nube Rosa $39,000 20 un. Decoración Editar Cojín Nube Rosa Eliminar Cojín Nube Rosa":
+        - cell "Cojín Nube Rosa":
+          - img
+          - text: Cojín Nube Rosa
+        - cell "$39,000"
+        - cell "20 un."
+        - cell "Decoración"
+        - cell "Editar Cojín Nube Rosa Eliminar Cojín Nube Rosa":
+          - button "Editar Cojín Nube Rosa":
+            - img
+          - button "Eliminar Cojín Nube Rosa":
+            - img
+      - row "Organizador de Escritorio Pastel $32,000 3 un. Organización Editar Organizador de Escritorio Pastel Eliminar Organizador de Escritorio Pastel":
+        - cell "Organizador de Escritorio Pastel":
+          - img
+          - text: Organizador de Escritorio Pastel
+        - cell "$32,000"
+        - cell "3 un."
+        - cell "Organización"
+        - cell "Editar Organizador de Escritorio Pastel Eliminar Organizador de Escritorio Pastel":
+          - button "Editar Organizador de Escritorio Pastel":
+            - img
+          - button "Eliminar Organizador de Escritorio Pastel":
+            - img
+      - row "Cesta Tejida Multiusos $45,000 15 un. Organización Editar Cesta Tejida Multiusos Eliminar Cesta Tejida Multiusos":
+        - cell "Cesta Tejida Multiusos":
+          - img
+          - text: Cesta Tejida Multiusos
+        - cell "$45,000"
+        - cell "15 un."
+        - cell "Organización"
+        - cell "Editar Cesta Tejida Multiusos Eliminar Cesta Tejida Multiusos":
+          - button "Editar Cesta Tejida Multiusos":
+            - img
+          - button "Eliminar Cesta Tejida Multiusos":
+            - img
+      - row "Dispensador de Jabón Osito $28,000 10 un. Baño Editar Dispensador de Jabón Osito Eliminar Dispensador de Jabón Osito":
+        - cell "Dispensador de Jabón Osito":
+          - img
+          - text: Dispensador de Jabón Osito
+        - cell "$28,000"
+        - cell "10 un."
+        - cell "Baño"
+        - cell "Editar Dispensador de Jabón Osito Eliminar Dispensador de Jabón Osito":
+          - button "Editar Dispensador de Jabón Osito":
+            - img
+          - button "Eliminar Dispensador de Jabón Osito":
+            - img
+      - row "Toalla Bordada Corazón $35,000 0 un. Baño Editar Toalla Bordada Corazón Eliminar Toalla Bordada Corazón":
+        - cell "Toalla Bordada Corazón":
+          - img
+          - text: Toalla Bordada Corazón
+        - cell "$35,000"
+        - cell "0 un."
+        - cell "Baño"
+        - cell "Editar Toalla Bordada Corazón Eliminar Toalla Bordada Corazón":
+          - button "Editar Toalla Bordada Corazón":
+            - img
+          - button "Eliminar Toalla Bordada Corazón":
+            - img

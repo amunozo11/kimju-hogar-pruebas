@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Kimju Hogar - API REST" tests="35" time="0.406">
+  <testsuite name="01 Autenticacion / Login administrador" id="c9d05a15-45b4-4dd3-9652-3c19d8e88768" timestamp="2026-11-25T14:40:01.172Z" tests="6" failures="0" errors="0" time="0.106">
+    <testcase name="[Rendimiento] POST responde en menos de 1000 ms" time="0.106" classname="01AutenticacionLoginAdministrador"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.106" classname="01AutenticacionLoginAdministrador"/>
+    <testcase name="Codigo de estado 200" time="0.106" classname="01AutenticacionLoginAdministrador"/>
+    <testcase name="Content-Type es application/json" time="0.106" classname="01AutenticacionLoginAdministrador"/>
+    <testcase name="La respuesta cumple el contrato {token}" time="0.106" classname="01AutenticacionLoginAdministrador"/>
+    <testcase name="El token es un JWT de 3 partes con rol admin" time="0.106" classname="01AutenticacionLoginAdministrador"/>
+  </testsuite>
+  <testsuite name="01 Autenticacion / Login cliente" id="055982d0-38d7-4f3a-ab01-924f06947208" timestamp="2026-11-25T14:40:01.172Z" tests="5" failures="0" errors="0" time="0.068">
+    <testcase name="[Rendimiento] POST responde en menos de 1000 ms" time="0.068" classname="01AutenticacionLoginCliente"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.068" classname="01AutenticacionLoginCliente"/>
+    <testcase name="Codigo de estado 200" time="0.068" classname="01AutenticacionLoginCliente"/>
+    <testcase name="Content-Type es application/json" time="0.068" classname="01AutenticacionLoginCliente"/>
+    <testcase name="Devuelve un token de cliente (rol user)" time="0.068" classname="01AutenticacionLoginCliente"/>
+  </testsuite>
+  <testsuite name="01 Autenticacion / Registro de cliente nuevo" id="ac6f2ada-0a06-42d6-a57e-7d5dc85721cd" timestamp="2026-11-25T14:40:01.172Z" tests="5" failures="0" errors="0" time="0.071">
+    <testcase name="[Rendimiento] POST responde en menos de 1000 ms" time="0.071" classname="01AutenticacionRegistroDeClienteNuevo"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.071" classname="01AutenticacionRegistroDeClienteNuevo"/>
+    <testcase name="Codigo de estado 200" time="0.071" classname="01AutenticacionRegistroDeClienteNuevo"/>
+    <testcase name="Content-Type es application/json" time="0.071" classname="01AutenticacionRegistroDeClienteNuevo"/>
+    <testcase name="El registro devuelve un token valido" time="0.071" classname="01AutenticacionRegistroDeClienteNuevo"/>
+  </testsuite>
+  <testsuite name="01 Autenticacion / Perfil del cliente autenticado" id="abec6037-2bad-4dea-958c-d0e186a669c9" timestamp="2026-11-25T14:40:01.172Z" tests="6" failures="0" errors="0" time="0.005">
+    <testcase name="[Rendimiento] GET responde en menos de 500 ms" time="0.005" classname="01AutenticacionPerfilDelClienteAutenticado"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.005" classname="01AutenticacionPerfilDelClienteAutenticado"/>
+    <testcase name="Codigo de estado 200" time="0.005" classname="01AutenticacionPerfilDelClienteAutenticado"/>
+    <testcase name="Content-Type es application/json" time="0.005" classname="01AutenticacionPerfilDelClienteAutenticado"/>
+    <testcase name="El perfil cumple el contrato y NO expone la contrasena" time="0.005" classname="01AutenticacionPerfilDelClienteAutenticado"/>
+    <testcase name="El perfil corresponde al cliente que inicio sesion" time="0.005" classname="01AutenticacionPerfilDelClienteAutenticado"/>
+  </testsuite>
+  <testsuite name="02 Productos (CRUD admin) / Listar catalogo publico" id="bc732345-d087-4ad1-b35b-412de01d15aa" timestamp="2026-11-25T14:40:01.172Z" tests="8" failures="0" errors="0" time="0.006">
+    <testcase name="[Rendimiento] GET responde en menos de 500 ms" time="0.006" classname="02ProductosCrudAdminListarCatalogoPublico"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.006" classname="02ProductosCrudAdminListarCatalogoPublico"/>
+    <testcase name="Codigo de estado 200" time="0.006" classname="02ProductosCrudAdminListarCatalogoPublico"/>
+    <testcase name="Content-Type es application/json" time="0.006" classname="02ProductosCrudAdminListarCatalogoPublico"/>
+    <testcase name="Devuelve un arreglo con productos" time="0.006" classname="02ProductosCrudAdminListarCatalogoPublico"/>
+    <testcase name="Solo muestra productos de Kimju Hogar con stock" time="0.006" classname="02ProductosCrudAdminListarCatalogoPublico"/>
+    <testcase name="No muestra el producto agotado ni el inactivo" time="0.006" classname="02ProductosCrudAdminListarCatalogoPublico"/>
+    <testcase name="El catalogo no se guarda en cache (Cache-Control: no-store)" time="0.006" classname="02ProductosCrudAdminListarCatalogoPublico"/>
+  </testsuite>
+  <testsuite name="02 Productos (CRUD admin) / Crear producto" id="7ab10f10-5143-4f00-a434-d62237c49c1b" timestamp="2026-11-25T14:40:01.172Z" tests="7" failures="0" errors="0" time="0.006">
+    <testcase name="[Rendimiento] POST responde en menos de 1000 ms" time="0.006" classname="02ProductosCrudAdminCrearProducto"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.006" classname="02ProductosCrudAdminCrearProducto"/>
+    <testcase name="Codigo de estado 201" time="0.006" classname="02ProductosCrudAdminCrearProducto"/>
+    <testcase name="Content-Type es application/json" time="0.006" classname="02ProductosCrudAdminCrearProducto"/>
+    <testcase name="El producto creado cumple el contrato" time="0.006" classname="02ProductosCrudAdminCrearProducto"/>
+    <testcase name="Convierte las variaciones separadas por coma en un arreglo" time="0.006" classname="02ProductosCrudAdminCrearProducto"/>
+    <testcase name="Construye la URL absoluta de la imagen" time="0.006" classname="02ProductosCrudAdminCrearProducto"/>
+  </testsuite>
+  <testsuite name="02 Productos (CRUD admin) / Consultar producto creado" id="55dcfbe8-26b6-4d06-ae82-da2bdc55cf92" timestamp="2026-11-25T14:40:01.172Z" tests="6" failures="0" errors="0" time="0.003">
+    <testcase name="[Rendimiento] GET responde en menos de 500 ms" time="0.003" classname="02ProductosCrudAdminConsultarProductoCreado"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.003" classname="02ProductosCrudAdminConsultarProductoCreado"/>
+    <testcase name="Codigo de estado 200" time="0.003" classname="02ProductosCrudAdminConsultarProductoCreado"/>
+    <testcase name="Content-Type es application/json" time="0.003" classname="02ProductosCrudAdminConsultarProductoCreado"/>
+    <testcase name="Cumple el contrato de producto" time="0.003" classname="02ProductosCrudAdminConsultarProductoCreado"/>
+    <testcase name="Devuelve el mismo producto creado" time="0.003" classname="02ProductosCrudAdminConsultarProductoCreado"/>
+  </testsuite>
+  <testsuite name="02 Productos (CRUD admin) / Actualizar precio y stock" id="10c5ad92-b5c4-422d-a0aa-45b92a1cfbec" timestamp="2026-11-25T14:40:01.172Z" tests="7" failures="0" errors="0" time="0.016">
+    <testcase name="[Rendimiento] PUT responde en menos de 1000 ms" time="0.016" classname="02ProductosCrudAdminActualizarPrecioYStock"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.016" classname="02ProductosCrudAdminActualizarPrecioYStock"/>
+    <testcase name="Codigo de estado 200" time="0.016" classname="02ProductosCrudAdminActualizarPrecioYStock"/>
+    <testcase name="Content-Type es application/json" time="0.016" classname="02ProductosCrudAdminActualizarPrecioYStock"/>
+    <testcase name="Actualiza el precio" time="0.016" classname="02ProductosCrudAdminActualizarPrecioYStock"/>
+    <testcase name="Actualiza el stock" time="0.016" classname="02ProductosCrudAdminActualizarPrecioYStock"/>
+    <testcase name="Conserva el nombre que no se envio" time="0.016" classname="02ProductosCrudAdminActualizarPrecioYStock"/>
+  </testsuite>
+  <testsuite name="02 Productos (CRUD admin) / Productos similares" id="c3edd341-143d-446d-9806-a1061bdd8f44" timestamp="2026-11-25T14:40:01.172Z" tests="6" failures="0" errors="0" time="0.004">
+    <testcase name="[Rendimiento] GET responde en menos de 500 ms" time="0.004" classname="02ProductosCrudAdminProductosSimilares"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.004" classname="02ProductosCrudAdminProductosSimilares"/>
+    <testcase name="Codigo de estado 200" time="0.004" classname="02ProductosCrudAdminProductosSimilares"/>
+    <testcase name="Content-Type es application/json" time="0.004" classname="02ProductosCrudAdminProductosSimilares"/>
+    <testcase name="Devuelve como maximo 4 sugerencias" time="0.004" classname="02ProductosCrudAdminProductosSimilares"/>
+    <testcase name="No se sugiere a si mismo" time="0.004" classname="02ProductosCrudAdminProductosSimilares"/>
+  </testsuite>
+  <testsuite name="02 Productos (CRUD admin) / Eliminar producto" id="9a768a1e-60ad-406a-875c-c08e835c7e23" timestamp="2026-11-25T14:40:01.172Z" tests="5" failures="0" errors="0" time="0.005">
+    <testcase name="[Rendimiento] DELETE responde en menos de 1000 ms" time="0.005" classname="02ProductosCrudAdminEliminarProducto"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.005" classname="02ProductosCrudAdminEliminarProducto"/>
+    <testcase name="Codigo de estado 200" time="0.005" classname="02ProductosCrudAdminEliminarProducto"/>
+    <testcase name="Content-Type es application/json" time="0.005" classname="02ProductosCrudAdminEliminarProducto"/>
+    <testcase name="Confirma la eliminacion" time="0.005" classname="02ProductosCrudAdminEliminarProducto"/>
+  </testsuite>
+  <testsuite name="02 Productos (CRUD admin) / Consultar producto eliminado" id="d392d18f-2d4c-4fd6-9dc5-d112497394bd" timestamp="2026-11-25T14:40:01.172Z" tests="5" failures="0" errors="0" time="0.003">
+    <testcase name="[Rendimiento] GET responde en menos de 500 ms" time="0.003" classname="02ProductosCrudAdminConsultarProductoEliminado"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.003" classname="02ProductosCrudAdminConsultarProductoEliminado"/>
+    <testcase name="Codigo de estado 404" time="0.003" classname="02ProductosCrudAdminConsultarProductoEliminado"/>
+    <testcase name="Content-Type es application/json" time="0.003" classname="02ProductosCrudAdminConsultarProductoEliminado"/>
+    <testcase name="Informa que el producto no existe" time="0.003" classname="02ProductosCrudAdminConsultarProductoEliminado"/>
+  </testsuite>
+  <testsuite name="03 Categorias (CRUD admin) / Crear categoria" id="af465c9e-a8ac-4c52-83b5-cbd14a84717c" timestamp="2026-11-25T14:40:01.172Z" tests="6" failures="0" errors="0" time="0.003">
+    <testcase name="[Rendimiento] POST responde en menos de 1000 ms" time="0.003" classname="03CategoriasCrudAdminCrearCategoria"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.003" classname="03CategoriasCrudAdminCrearCategoria"/>
+    <testcase name="Codigo de estado 201" time="0.003" classname="03CategoriasCrudAdminCrearCategoria"/>
+    <testcase name="Content-Type es application/json" time="0.003" classname="03CategoriasCrudAdminCrearCategoria"/>
+    <testcase name="La categoria cumple el contrato" time="0.003" classname="03CategoriasCrudAdminCrearCategoria"/>
+    <testcase name="Genera el slug en minusculas y con guiones" time="0.003" classname="03CategoriasCrudAdminCrearCategoria"/>
+  </testsuite>
+  <testsuite name="03 Categorias (CRUD admin) / Listar categorias con productos" id="9d851893-fe00-41a0-9d8c-334cdfd15d55" timestamp="2026-11-25T14:40:01.172Z" tests="6" failures="0" errors="0" time="0.006">
+    <testcase name="[Rendimiento] GET responde en menos de 500 ms" time="0.006" classname="03CategoriasCrudAdminListarCategoriasConProductos"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.006" classname="03CategoriasCrudAdminListarCategoriasConProductos"/>
+    <testcase name="Codigo de estado 200" time="0.006" classname="03CategoriasCrudAdminListarCategoriasConProductos"/>
+    <testcase name="Content-Type es application/json" time="0.006" classname="03CategoriasCrudAdminListarCategoriasConProductos"/>
+    <testcase name="Incluye las categorias sembradas con su conteo" time="0.006" classname="03CategoriasCrudAdminListarCategoriasConProductos"/>
+    <testcase name="Oculta la categoria nueva porque aun no tiene productos" time="0.006" classname="03CategoriasCrudAdminListarCategoriasConProductos"/>
+  </testsuite>
+  <testsuite name="03 Categorias (CRUD admin) / Renombrar categoria" id="b2e7a1db-1a9d-4b2a-9a54-b4ff1e160c4c" timestamp="2026-11-25T14:40:01.172Z" tests="6" failures="0" errors="0" time="0.008">
+    <testcase name="[Rendimiento] PUT responde en menos de 1000 ms" time="0.008" classname="03CategoriasCrudAdminRenombrarCategoria"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.008" classname="03CategoriasCrudAdminRenombrarCategoria"/>
+    <testcase name="Codigo de estado 200" time="0.008" classname="03CategoriasCrudAdminRenombrarCategoria"/>
+    <testcase name="Content-Type es application/json" time="0.008" classname="03CategoriasCrudAdminRenombrarCategoria"/>
+    <testcase name="Actualiza el nombre" time="0.008" classname="03CategoriasCrudAdminRenombrarCategoria"/>
+    <testcase name="Regenera el slug a partir del nuevo nombre" time="0.008" classname="03CategoriasCrudAdminRenombrarCategoria"/>
+  </testsuite>
+  <testsuite name="03 Categorias (CRUD admin) / Eliminar categoria" id="c58785d7-0f27-444f-b114-9d65e9d4f304" timestamp="2026-11-25T14:40:01.172Z" tests="5" failures="0" errors="0" time="0.009">
+    <testcase name="[Rendimiento] DELETE responde en menos de 1000 ms" time="0.009" classname="03CategoriasCrudAdminEliminarCategoria"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.009" classname="03CategoriasCrudAdminEliminarCategoria"/>
+    <testcase name="Codigo de estado 200" time="0.009" classname="03CategoriasCrudAdminEliminarCategoria"/>
+    <testcase name="Content-Type es application/json" time="0.009" classname="03CategoriasCrudAdminEliminarCategoria"/>
+    <testcase name="Indica que los productos pasan a General" time="0.009" classname="03CategoriasCrudAdminEliminarCategoria"/>
+  </testsuite>
+  <testsuite name="04 Ordenes / Crear orden como cliente" id="879efebe-6cb1-4fa5-8cc4-57d9184bfb83" timestamp="2026-11-25T14:40:01.172Z" tests="8" failures="0" errors="0" time="0.006">
+    <testcase name="[Rendimiento] POST responde en menos de 1000 ms" time="0.006" classname="04OrdenesCrearOrdenComoCliente"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.006" classname="04OrdenesCrearOrdenComoCliente"/>
+    <testcase name="Codigo de estado 201" time="0.006" classname="04OrdenesCrearOrdenComoCliente"/>
+    <testcase name="Content-Type es application/json" time="0.006" classname="04OrdenesCrearOrdenComoCliente"/>
+    <testcase name="La orden cumple el contrato" time="0.006" classname="04OrdenesCrearOrdenComoCliente"/>
+    <testcase name="Normaliza el medio de pago a WOMPI" time="0.006" classname="04OrdenesCrearOrdenComoCliente"/>
+    <testcase name="El servidor calcula el total (productos + envio)" time="0.006" classname="04OrdenesCrearOrdenComoCliente"/>
+    <testcase name="La orden nace pendiente y sin pagar" time="0.006" classname="04OrdenesCrearOrdenComoCliente"/>
+  </testsuite>
+  <testsuite name="04 Ordenes / Mis ordenes" id="ea7a21df-eec5-446d-ad4b-7f90d0c0b38b" timestamp="2026-11-25T14:40:01.172Z" tests="5" failures="0" errors="0" time="0.004">
+    <testcase name="[Rendimiento] GET responde en menos de 500 ms" time="0.004" classname="04OrdenesMisOrdenes"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.004" classname="04OrdenesMisOrdenes"/>
+    <testcase name="Codigo de estado 200" time="0.004" classname="04OrdenesMisOrdenes"/>
+    <testcase name="Content-Type es application/json" time="0.004" classname="04OrdenesMisOrdenes"/>
+    <testcase name="Incluye la orden recien creada" time="0.004" classname="04OrdenesMisOrdenes"/>
+  </testsuite>
+  <testsuite name="04 Ordenes / Consultar orden propia" id="ec12f347-6324-4191-acdd-b1aad933c6b2" timestamp="2026-11-25T14:40:01.172Z" tests="5" failures="0" errors="0" time="0.007">
+    <testcase name="[Rendimiento] GET responde en menos de 500 ms" time="0.007" classname="04OrdenesConsultarOrdenPropia"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.007" classname="04OrdenesConsultarOrdenPropia"/>
+    <testcase name="Codigo de estado 200" time="0.007" classname="04OrdenesConsultarOrdenPropia"/>
+    <testcase name="Content-Type es application/json" time="0.007" classname="04OrdenesConsultarOrdenPropia"/>
+    <testcase name="Devuelve la orden con el usuario poblado" time="0.007" classname="04OrdenesConsultarOrdenPropia"/>
+  </testsuite>
+  <testsuite name="04 Ordenes / Registrar pago manual (admin)" id="4a2b29ec-5ece-4b29-b28b-599e966de0ec" timestamp="2026-11-25T14:40:01.172Z" tests="6" failures="0" errors="0" time="0.027">
+    <testcase name="[Rendimiento] PUT responde en menos de 1000 ms" time="0.027" classname="04OrdenesRegistrarPagoManualAdmin"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.027" classname="04OrdenesRegistrarPagoManualAdmin"/>
+    <testcase name="Codigo de estado 200" time="0.027" classname="04OrdenesRegistrarPagoManualAdmin"/>
+    <testcase name="Content-Type es application/json" time="0.027" classname="04OrdenesRegistrarPagoManualAdmin"/>
+    <testcase name="La orden queda pagada y en proceso" time="0.027" classname="04OrdenesRegistrarPagoManualAdmin"/>
+    <testcase name="Registra el medio MANUAL" time="0.027" classname="04OrdenesRegistrarPagoManualAdmin"/>
+  </testsuite>
+  <testsuite name="04 Ordenes / Stock descontado tras el pago" id="9234c845-78dd-4a75-801a-aa71833c3139" timestamp="2026-11-25T14:40:01.172Z" tests="5" failures="0" errors="0" time="0.003">
+    <testcase name="[Rendimiento] GET responde en menos de 500 ms" time="0.003" classname="04OrdenesStockDescontadoTrasElPago"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.003" classname="04OrdenesStockDescontadoTrasElPago"/>
+    <testcase name="Codigo de estado 200" time="0.003" classname="04OrdenesStockDescontadoTrasElPago"/>
+    <testcase name="Content-Type es application/json" time="0.003" classname="04OrdenesStockDescontadoTrasElPago"/>
+    <testcase name="El stock de la taza bajo en 2 unidades" time="0.003" classname="04OrdenesStockDescontadoTrasElPago"/>
+  </testsuite>
+  <testsuite name="04 Ordenes / Marcar orden entregada (admin)" id="2e368bdb-7a1a-4b66-9fc0-46381eff70fd" timestamp="2026-11-25T14:40:01.172Z" tests="5" failures="0" errors="0" time="0.004">
+    <testcase name="[Rendimiento] PUT responde en menos de 1000 ms" time="0.004" classname="04OrdenesMarcarOrdenEntregadaAdmin"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.004" classname="04OrdenesMarcarOrdenEntregadaAdmin"/>
+    <testcase name="Codigo de estado 200" time="0.004" classname="04OrdenesMarcarOrdenEntregadaAdmin"/>
+    <testcase name="Content-Type es application/json" time="0.004" classname="04OrdenesMarcarOrdenEntregadaAdmin"/>
+    <testcase name="Marca la orden como entregada con fecha" time="0.004" classname="04OrdenesMarcarOrdenEntregadaAdmin"/>
+  </testsuite>
+  <testsuite name="05 Negativos / 400 - Orden sin productos" id="e51ee293-88de-482f-bd27-1a37063b2b86" timestamp="2026-11-25T14:40:01.172Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="[Rendimiento] POST responde en menos de 1000 ms" time="0.002" classname="05Negativos400OrdenSinProductos"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.002" classname="05Negativos400OrdenSinProductos"/>
+    <testcase name="Codigo de estado 400" time="0.002" classname="05Negativos400OrdenSinProductos"/>
+    <testcase name="Content-Type es application/json" time="0.002" classname="05Negativos400OrdenSinProductos"/>
+    <testcase name="Explica que la orden no tiene productos" time="0.002" classname="05Negativos400OrdenSinProductos"/>
+  </testsuite>
+  <testsuite name="05 Negativos / 400 - Medio de pago inexistente" id="476d5398-4b50-4b21-85be-29b9f6b1fcd3" timestamp="2026-11-25T14:40:01.172Z" tests="5" failures="0" errors="0" time="0.003">
+    <testcase name="[Rendimiento] POST responde en menos de 1000 ms" time="0.003" classname="05Negativos400MedioDePagoInexistente"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.003" classname="05Negativos400MedioDePagoInexistente"/>
+    <testcase name="Codigo de estado 400" time="0.003" classname="05Negativos400MedioDePagoInexistente"/>
+    <testcase name="Content-Type es application/json" time="0.003" classname="05Negativos400MedioDePagoInexistente"/>
+    <testcase name="Lista los medios de pago validos" time="0.003" classname="05Negativos400MedioDePagoInexistente"/>
+  </testsuite>
+  <testsuite name="05 Negativos / 400 - Registro sin contrasena (DEF-02)" id="ff332cd8-eebf-4808-a4a0-e0c69c8b4ec7" timestamp="2026-11-25T14:40:01.172Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="[Rendimiento] POST responde en menos de 1000 ms" time="0.002" classname="05Negativos400RegistroSinContrasenaDef02"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.002" classname="05Negativos400RegistroSinContrasenaDef02"/>
+    <testcase name="Codigo de estado 400" time="0.002" classname="05Negativos400RegistroSinContrasenaDef02"/>
+    <testcase name="Content-Type es application/json" time="0.002" classname="05Negativos400RegistroSinContrasenaDef02"/>
+    <testcase name="Rechaza el registro sin contrasena con un mensaje claro" time="0.002" classname="05Negativos400RegistroSinContrasenaDef02"/>
+  </testsuite>
+  <testsuite name="05 Negativos / 400 - Login sin contrasena (DEF-03)" id="38e37724-6078-47e6-9867-c0e807a8fecb" timestamp="2026-11-25T14:40:01.172Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="[Rendimiento] POST responde en menos de 1000 ms" time="0.002" classname="05Negativos400LoginSinContrasenaDef03"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.002" classname="05Negativos400LoginSinContrasenaDef03"/>
+    <testcase name="Codigo de estado 400" time="0.002" classname="05Negativos400LoginSinContrasenaDef03"/>
+    <testcase name="Content-Type es application/json" time="0.002" classname="05Negativos400LoginSinContrasenaDef03"/>
+    <testcase name="Rechaza el login incompleto con un mensaje claro" time="0.002" classname="05Negativos400LoginSinContrasenaDef03"/>
+  </testsuite>
+  <testsuite name="05 Negativos / 400 - Categoria duplicada" id="e66c278e-03ec-4260-9766-148ded4f999d" timestamp="2026-11-25T14:40:01.172Z" tests="5" failures="0" errors="0" time="0.010">
+    <testcase name="[Rendimiento] POST responde en menos de 1000 ms" time="0.010" classname="05Negativos400CategoriaDuplicada"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.010" classname="05Negativos400CategoriaDuplicada"/>
+    <testcase name="Codigo de estado 400" time="0.010" classname="05Negativos400CategoriaDuplicada"/>
+    <testcase name="Content-Type es application/json" time="0.010" classname="05Negativos400CategoriaDuplicada"/>
+    <testcase name="Informa que la categoria ya existe" time="0.010" classname="05Negativos400CategoriaDuplicada"/>
+  </testsuite>
+  <testsuite name="05 Negativos / 401 - Perfil sin token" id="915a3ba0-868d-4646-9feb-6632becc3ce6" timestamp="2026-11-25T14:40:01.172Z" tests="5" failures="0" errors="0" time="0.001">
+    <testcase name="[Rendimiento] GET responde en menos de 500 ms" time="0.001" classname="05Negativos401PerfilSinToken"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.001" classname="05Negativos401PerfilSinToken"/>
+    <testcase name="Codigo de estado 401" time="0.001" classname="05Negativos401PerfilSinToken"/>
+    <testcase name="Content-Type es application/json" time="0.001" classname="05Negativos401PerfilSinToken"/>
+    <testcase name="Indica que falta el token" time="0.001" classname="05Negativos401PerfilSinToken"/>
+  </testsuite>
+  <testsuite name="05 Negativos / 401 - Token alterado" id="7ae1a3fe-04c9-49f4-b3aa-a8ce9620084c" timestamp="2026-11-25T14:40:01.172Z" tests="5" failures="0" errors="0" time="0.001">
+    <testcase name="[Rendimiento] GET responde en menos de 500 ms" time="0.001" classname="05Negativos401TokenAlterado"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.001" classname="05Negativos401TokenAlterado"/>
+    <testcase name="Codigo de estado 401" time="0.001" classname="05Negativos401TokenAlterado"/>
+    <testcase name="Content-Type es application/json" time="0.001" classname="05Negativos401TokenAlterado"/>
+    <testcase name="Rechaza el token manipulado" time="0.001" classname="05Negativos401TokenAlterado"/>
+  </testsuite>
+  <testsuite name="05 Negativos / 403 - Cliente lista todas las ordenes" id="9675a817-f5c3-4038-913e-ae65348e08d7" timestamp="2026-11-25T14:40:01.172Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="[Rendimiento] GET responde en menos de 500 ms" time="0.002" classname="05Negativos403ClienteListaTodasLasOrdenes"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.002" classname="05Negativos403ClienteListaTodasLasOrdenes"/>
+    <testcase name="Codigo de estado 403" time="0.002" classname="05Negativos403ClienteListaTodasLasOrdenes"/>
+    <testcase name="Content-Type es application/json" time="0.002" classname="05Negativos403ClienteListaTodasLasOrdenes"/>
+    <testcase name="Solo un admin puede ver todas las ordenes" time="0.002" classname="05Negativos403ClienteListaTodasLasOrdenes"/>
+  </testsuite>
+  <testsuite name="05 Negativos / 403 - Cliente crea un producto (DEF-01)" id="8c2db79f-446d-491a-aa07-3ede6de4b562" timestamp="2026-11-25T14:40:01.172Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="[Rendimiento] POST responde en menos de 1000 ms" time="0.002" classname="05Negativos403ClienteCreaUnProductoDef01"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.002" classname="05Negativos403ClienteCreaUnProductoDef01"/>
+    <testcase name="Codigo de estado 403" time="0.002" classname="05Negativos403ClienteCreaUnProductoDef01"/>
+    <testcase name="Content-Type es application/json" time="0.002" classname="05Negativos403ClienteCreaUnProductoDef01"/>
+    <testcase name="Un cliente no puede modificar el catalogo" time="0.002" classname="05Negativos403ClienteCreaUnProductoDef01"/>
+  </testsuite>
+  <testsuite name="05 Negativos / 403 - Cliente borra una categoria (DEF-01)" id="9ac4ae0c-92cb-45ea-9de9-09e3104f86ec" timestamp="2026-11-25T14:40:01.172Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="[Rendimiento] DELETE responde en menos de 1000 ms" time="0.002" classname="05Negativos403ClienteBorraUnaCategoriaDef01"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.002" classname="05Negativos403ClienteBorraUnaCategoriaDef01"/>
+    <testcase name="Codigo de estado 403" time="0.002" classname="05Negativos403ClienteBorraUnaCategoriaDef01"/>
+    <testcase name="Content-Type es application/json" time="0.002" classname="05Negativos403ClienteBorraUnaCategoriaDef01"/>
+  </testsuite>
+  <testsuite name="05 Negativos / 404 - Producto inexistente" id="60a13ec4-7533-4827-8e12-0a4582312072" timestamp="2026-11-25T14:40:01.172Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="[Rendimiento] GET responde en menos de 500 ms" time="0.002" classname="05Negativos404ProductoInexistente"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.002" classname="05Negativos404ProductoInexistente"/>
+    <testcase name="Codigo de estado 404" time="0.002" classname="05Negativos404ProductoInexistente"/>
+    <testcase name="Content-Type es application/json" time="0.002" classname="05Negativos404ProductoInexistente"/>
+    <testcase name="Informa que el producto no existe" time="0.002" classname="05Negativos404ProductoInexistente"/>
+  </testsuite>
+  <testsuite name="05 Negativos / 404 - Orden inexistente" id="12d10727-688c-4055-934a-9380e9ba134e" timestamp="2026-11-25T14:40:01.172Z" tests="5" failures="0" errors="0" time="0.003">
+    <testcase name="[Rendimiento] GET responde en menos de 500 ms" time="0.003" classname="05Negativos404OrdenInexistente"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.003" classname="05Negativos404OrdenInexistente"/>
+    <testcase name="Codigo de estado 404" time="0.003" classname="05Negativos404OrdenInexistente"/>
+    <testcase name="Content-Type es application/json" time="0.003" classname="05Negativos404OrdenInexistente"/>
+    <testcase name="Informa que la orden no existe" time="0.003" classname="05Negativos404OrdenInexistente"/>
+  </testsuite>
+  <testsuite name="05 Negativos / 409 - Comprar mas unidades que el stock" id="86ab120e-8a12-4b13-9884-36ad16ed0ca3" timestamp="2026-11-25T14:40:01.172Z" tests="6" failures="0" errors="0" time="0.003">
+    <testcase name="[Rendimiento] POST responde en menos de 1000 ms" time="0.003" classname="05Negativos409ComprarMasUnidadesQueElStock"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.003" classname="05Negativos409ComprarMasUnidadesQueElStock"/>
+    <testcase name="Codigo de estado 409" time="0.003" classname="05Negativos409ComprarMasUnidadesQueElStock"/>
+    <testcase name="Content-Type es application/json" time="0.003" classname="05Negativos409ComprarMasUnidadesQueElStock"/>
+    <testcase name="Explica cuantas unidades quedan" time="0.003" classname="05Negativos409ComprarMasUnidadesQueElStock"/>
+    <testcase name="Detalla el producto no disponible" time="0.003" classname="05Negativos409ComprarMasUnidadesQueElStock"/>
+  </testsuite>
+  <testsuite name="05 Negativos / 410 - Newsletter retirado" id="375766a4-7053-46c6-8734-2644756899b4" timestamp="2026-11-25T14:40:01.172Z" tests="4" failures="0" errors="0" time="0.001">
+    <testcase name="[Rendimiento] POST responde en menos de 1000 ms" time="0.001" classname="05Negativos410NewsletterRetirado"/>
+    <testcase name="[Robustez] La API no responde 5xx" time="0.001" classname="05Negativos410NewsletterRetirado"/>
+    <testcase name="Codigo de estado 410" time="0.001" classname="05Negativos410NewsletterRetirado"/>
+    <testcase name="Content-Type es application/json" time="0.001" classname="05Negativos410NewsletterRetirado"/>
+  </testsuite>
+</testsuites>
