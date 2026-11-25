@@ -7,9 +7,16 @@ const { sendRecoveryEmail } = require('../utils/emailService');
 
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID); // Ensure this ENV is set
 
+// DEF-02 / DEF-03: sin estas validaciones, un registro o login sin contrasena
+// llegaba a bcrypt con undefined y la API respondia 500 en vez de 400.
+const textoValido = (valor) => typeof valor === 'string' && valor.trim().length > 0;
+
 exports.registerUser = async (req, res) => {
     try {
-        const { name, email, password, phone } = req.body;
+        const { name, email, password, phone } = req.body || {};
+        if (![name, email, password].every(textoValido)) {
+            return res.status(400).json({ msg: 'Nombre, email y contraseña son obligatorios' });
+        }
         let user = await User.findOne({ email });
         if (user) {
             return res.status(400).json({ msg: 'User already exists' });
@@ -48,7 +55,10 @@ exports.registerUser = async (req, res) => {
 };
 
 exports.loginUser = async (req, res) => {
-    const { email, password } = req.body;
+    const { email, password } = req.body || {};
+    if (typeof email !== 'string' || typeof password !== 'string') {
+        return res.status(400).json({ msg: 'Email y contraseña son obligatorios' });
+    }
     try {
         let user = await User.findOne({ email });
         if (!user) {
