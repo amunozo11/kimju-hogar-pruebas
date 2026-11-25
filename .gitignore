@@ -13,6 +13,9 @@ playwright-report/
 blob-report/
 e2e/.auth/
 
+# CSV del DDT armado en CI con las claves de los Secrets
+postman/data/*.ci.csv
+
 # Cobertura y reportes generados en cada ejecucion
 backend/coverage/
 reports/**/*.tmp

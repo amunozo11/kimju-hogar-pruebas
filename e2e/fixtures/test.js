@@ -52,4 +52,25 @@ const test = base.test.extend({
     },
 });
 
-module.exports = { test, expect: base.expect };
+/**
+ * Limpieza de datos creados por una prueba, usando la API con la sesion de
+ * admin guardada. Se usa en afterEach para no dejar residuos entre corridas.
+ */
+const tokenDe = (rutaEstado) =>
+    JSON.parse(fs.readFileSync(rutaEstado, 'utf8'))
+        .origins.flatMap((o) => o.localStorage)
+        .find((item) => item.name === 'token').value;
+
+const testConLimpieza = test.extend({
+    eliminarProductosLlamados: async ({ request }, use) => {
+        await use(async (nombre, rutaEstadoAdmin) => {
+            const headers = { 'x-auth-token': tokenDe(rutaEstadoAdmin) };
+            const lista = await (await request.get(`${API}/api/products?search=${encodeURIComponent(nombre)}&includeOutOfStock=true`)).json();
+            for (const p of lista.filter((x) => x.name === nombre)) {
+                await request.delete(`${API}/api/products/${p._id}`, { headers });
+            }
+        });
+    },
+});
+
+module.exports = { test: testConLimpieza, expect: base.expect };

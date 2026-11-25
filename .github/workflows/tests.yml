@@ -1,0 +1,145 @@
+name: Pruebas automatizadas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Credenciales SOLO de prueba, guardadas como GitHub Secrets (Settings > Secrets
+# and variables > Actions). Si no existen, el servidor de pruebas usa sus
+# valores por defecto. Nunca se conecta a la base ni a los servicios de produccion.
+env:
+  TEST_JWT_SECRET: ${{ secrets.TEST_JWT_SECRET }}
+  TEST_ADMIN_PASSWORD: ${{ secrets.TEST_ADMIN_PASSWORD }}
+  TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+  NODE_VERSION: 22
+
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unitarias:
+    name: 1. Unitarias (Jest + cobertura)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci --prefix backend
+      - run: npm run test:unit
+      - name: Publicar reporte de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cobertura-unitarias
+          path: reports/coverage
+          if-no-files-found: warn
+
+  api:
+    name: 2. API (Postman + Newman)
+    needs: unitarias
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            backend/package-lock.json
+      - name: Cache del binario de MongoDB en memoria
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mongodb-binaries
+          key: mongodb-binaries-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npm ci
+      - run: npm ci --prefix backend
+      - run: npm run test:api
+      - name: Publicar reporte htmlextra
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-newman
+          path: reports/newman
+          if-no-files-found: warn
+
+  e2e:
+    name: 3. E2E (Playwright) + accesibilidad
+    needs: api
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            backend/package-lock.json
+            frontend/package-lock.json
+      - name: Cache del binario de MongoDB en memoria
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mongodb-binaries
+          key: mongodb-binaries-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npm ci
+      - run: npm ci --prefix backend
+      - run: npm ci --prefix frontend
+      - run: npx playwright install --with-deps chromium firefox
+      - name: Chromium + Firefox + pruebas IA + axe
+        run: npm run test:e2e:ci
+      - name: Publicar reporte de Playwright (capturas y traces de fallos)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-playwright
+          path: |
+            reports/playwright
+            test-results
+          if-no-files-found: warn
+      - name: Publicar resultados de accesibilidad (axe)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-axe
+          path: reports/axe
+          if-no-files-found: warn
+
+  lighthouse:
+    name: 4. Rendimiento (Lighthouse)
+    needs: e2e
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            backend/package-lock.json
+            frontend/package-lock.json
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/mongodb-binaries
+          key: mongodb-binaries-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npm ci
+      - run: npm ci --prefix backend
+      - run: npm ci --prefix frontend
+      - run: npx playwright install --with-deps chromium
+      - run: npm run lighthouse
+      - name: Publicar reportes de Lighthouse
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-lighthouse
+          path: reports/lighthouse
+          if-no-files-found: warn

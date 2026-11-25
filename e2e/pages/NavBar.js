@@ -32,8 +32,13 @@ class NavBar {
         await this.buscador.fill(texto);
     }
 
+    /** Sugerencia del autocompletado (solo dentro de la lista desplegable). */
+    sugerencia(nombreProducto) {
+        return this.sugerencias.getByRole('link').filter({ hasText: nombreProducto });
+    }
+
     async elegirSugerencia(nombreProducto) {
-        await this.sugerencias.getByRole('link').filter({ hasText: nombreProducto }).click();
+        await this.sugerencia(nombreProducto).click();
     }
 }
 
