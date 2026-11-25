@@ -1,0 +1,148 @@
+﻿# TDD - FASE ROJA  (2026-11-25 09:20:19)
+# Comando: cd backend; npx jest tests/unit/stock.test.js --verbose
+# Codigo de salida: 1
+FAIL tests/unit/stock.test.js
+  ● utils/stock (TDD) › stockDisponible() › usa el stock global cuando no se elige variacion
+
+    No implementado
+
+      1 | // TDD - fase roja: solo la firma publica, sin implementacion.
+      2 | const noImplementado = () => {
+    > 3 |     throw new Error('No implementado');
+        |           ^
+      4 | };
+      5 |
+      6 | module.exports = {
+
+      at noImplementado (utils/stock.js:3:11)
+      at Object.stockDisponible (tests/unit/stock.test.js:31:32)
+
+  ● utils/stock (TDD) › stockDisponible() › usa el stock del color elegido y no el global
+
+    No implementado
+
+      1 | // TDD - fase roja: solo la firma publica, sin implementacion.
+      2 | const noImplementado = () => {
+    > 3 |     throw new Error('No implementado');
+        |           ^
+      4 | };
+      5 |
+      6 | module.exports = {
+
+      at noImplementado (utils/stock.js:3:11)
+      at Object.stockDisponible (tests/unit/stock.test.js:42:32)
+
+  ● utils/stock (TDD) › stockDisponible() › usa el stock de la talla elegida aunque sea cero (caso limite)
+
+    No implementado
+
+      1 | // TDD - fase roja: solo la firma publica, sin implementacion.
+      2 | const noImplementado = () => {
+    > 3 |     throw new Error('No implementado');
+        |           ^
+      4 | };
+      5 |
+      6 | module.exports = {
+
+      at noImplementado (utils/stock.js:3:11)
+      at Object.stockDisponible (tests/unit/stock.test.js:53:32)
+
+  ● utils/stock (TDD) › stockDisponible() › devuelve 0 para productos inexistentes o inactivos (negativo)
+
+    No implementado
+
+      1 | // TDD - fase roja: solo la firma publica, sin implementacion.
+      2 | const noImplementado = () => {
+    > 3 |     throw new Error('No implementado');
+        |           ^
+      4 | };
+      5 |
+      6 | module.exports = {
+
+      at noImplementado (utils/stock.js:3:11)
+      at Object.stockDisponible (tests/unit/stock.test.js:64:32)
+
+  ● utils/stock (TDD) › verificarStock() › no reporta faltantes cuando todo alcanza
+
+    No implementado
+
+      1 | // TDD - fase roja: solo la firma publica, sin implementacion.
+      2 | const noImplementado = () => {
+    > 3 |     throw new Error('No implementado');
+        |           ^
+      4 | };
+      5 |
+      6 | module.exports = {
+
+      at noImplementado (utils/stock.js:3:11)
+      at noImplementado (utils/stock.js:8:33)
+      at Object.verificarStock (tests/unit/stock.test.js:77:37)
+
+  ● utils/stock (TDD) › verificarStock() › reporta cuantas unidades quedan cuando se pide una de mas (caso limite)
+
+    No implementado
+
+      1 | // TDD - fase roja: solo la firma publica, sin implementacion.
+      2 | const noImplementado = () => {
+    > 3 |     throw new Error('No implementado');
+        |           ^
+      4 | };
+      5 |
+      6 | module.exports = {
+
+      at noImplementado (utils/stock.js:3:11)
+      at noImplementado (utils/stock.js:8:33)
+      at Object.verificarStock (tests/unit/stock.test.js:89:37)
+
+  ● utils/stock (TDD) › verificarStock() › rechaza cantidades menores a 1 o no numericas (negativo)
+
+    No implementado
+
+      1 | // TDD - fase roja: solo la firma publica, sin implementacion.
+      2 | const noImplementado = () => {
+    > 3 |     throw new Error('No implementado');
+        |           ^
+      4 | };
+      5 |
+      6 | module.exports = {
+
+      at noImplementado (utils/stock.js:3:11)
+      at noImplementado (utils/stock.js:8:33)
+      at Object.verificarStock (tests/unit/stock.test.js:100:37)
+
+  ● utils/stock (TDD) › verificarStock() › marca como agotado un producto que ya no existe (negativo)
+
+    No implementado
+
+      1 | // TDD - fase roja: solo la firma publica, sin implementacion.
+      2 | const noImplementado = () => {
+    > 3 |     throw new Error('No implementado');
+        |           ^
+      4 | };
+      5 |
+      6 | module.exports = {
+
+      at noImplementado (utils/stock.js:3:11)
+      at noImplementado (utils/stock.js:8:33)
+      at Object.verificarStock (tests/unit/stock.test.js:111:37)
+
+  ● utils/stock (TDD) › describirFaltantes() › arma el mensaje para el cliente con variaciones y unidades restantes
+
+    No implementado
+
+      1 | // TDD - fase roja: solo la firma publica, sin implementacion.
+      2 | const noImplementado = () => {
+    > 3 |     throw new Error('No implementado');
+        |           ^
+      4 | };
+      5 |
+      6 | module.exports = {
+
+      at noImplementado (utils/stock.js:3:11)
+      at Object.describirFaltantes (tests/unit/stock.test.js:127:29)
+
+Test Suites: 1 failed, 1 total
+Tests:       9 failed, 9 total
+Snapshots:   0 total
+Time:        0.61 s
+Ran all test suites matching tests/unit/stock.test.js.
