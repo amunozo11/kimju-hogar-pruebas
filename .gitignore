@@ -1,0 +1,26 @@
+# Dependencias
+node_modules/
+
+# Entorno: nunca se suben credenciales reales
+.env
+.env.*
+!.env.example
+!.env.test.example
+
+# Artefactos de Playwright (los reportes finales se copian a reports/)
+test-results/
+playwright-report/
+blob-report/
+e2e/.auth/
+
+# Cobertura y reportes generados en cada ejecucion
+backend/coverage/
+reports/**/*.tmp
+
+# Uploads reales del backend
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# SO
+.DS_Store
+Thumbs.db
