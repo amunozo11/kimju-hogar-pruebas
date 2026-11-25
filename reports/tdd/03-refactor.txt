@@ -1,0 +1,31 @@
+﻿# TDD - REFACTOR: suite completa con cobertura  (2026-11-25 09:21:11)
+# Comando: cd backend; npx jest --coverage
+# Codigo de salida: 0
+----------------------|---------|----------|---------|---------|-------------------
+File                  | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+----------------------|---------|----------|---------|---------|-------------------
+All files             |   98.22 |     85.6 |     100 |   98.74 |                   
+ config               |   96.15 |    93.75 |     100 |     100 |                   
+  payments.js         |   96.15 |    93.75 |     100 |     100 | 81                
+ middleware           |     100 |      100 |     100 |     100 |                   
+  adminMiddleware.js  |     100 |      100 |     100 |     100 |                   
+  authMiddleware.js   |     100 |      100 |     100 |     100 |                   
+ services             |     100 |    88.37 |     100 |     100 |                   
+  panelSync.js        |     100 |    88.37 |     100 |     100 | 79-98             
+ utils                |    97.7 |    80.59 |     100 |    97.5 |                   
+  orderFulfillment.js |   96.55 |    74.35 |     100 |   96.42 | 51,105            
+  stock.js            |     100 |    89.28 |     100 |     100 | 24-26             
+----------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 98.22% ( 166/169 )
+Branches     : 85.6% ( 113/132 )
+Functions    : 100% ( 23/23 )
+Lines        : 98.74% ( 157/159 )
+================================================================================
+
+Test Suites: 5 passed, 5 total
+Tests:       42 passed, 42 total
+Snapshots:   0 total
+Time:        1.255 s
+Ran all test suites.
