@@ -65,7 +65,7 @@ const Login = () => {
                     </div>
 
                     {error && (
-                        <div className="mb-6 p-4 bg-red-50 border-2 border-red-100 rounded-2xl flex items-center space-x-3 text-red-500 text-sm font-bold">
+                        <div role="alert" className="mb-6 p-4 bg-red-50 border-2 border-red-100 rounded-2xl flex items-center space-x-3 text-red-500 text-sm font-bold">
                             <AlertCircle className="w-5 h-5 flex-shrink-0" />
                             <span>{error}</span>
                         </div>
@@ -73,10 +73,11 @@ const Login = () => {
 
                     <form onSubmit={onSubmit} className="space-y-6">
                         <div className="space-y-2">
-                            <label className="text-xs font-bold uppercase text-gray-400 ml-4">Email</label>
+                            <label htmlFor="login-email" className="text-xs font-bold uppercase text-gray-400 ml-4">Email</label>
                             <div className="relative group">
                                 <Mail className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-pink-300 group-focus-within:text-primary transition-colors" />
                                 <input
+                                    id="login-email"
                                     type="email"
                                     name="email"
                                     value={formData.email}
@@ -89,10 +90,11 @@ const Login = () => {
                         </div>
 
                         <div className="space-y-2">
-                            <label className="text-xs font-bold uppercase text-gray-400 ml-4">Contraseña</label>
+                            <label htmlFor="login-password" className="text-xs font-bold uppercase text-gray-400 ml-4">Contraseña</label>
                             <div className="relative group">
                                 <Lock className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-pink-300 group-focus-within:text-primary transition-colors" />
                                 <input
+                                    id="login-password"
                                     type="password"
                                     name="password"
                                     value={formData.password}

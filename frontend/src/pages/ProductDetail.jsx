@@ -155,11 +155,11 @@ const ProductDetail = () => {
                             <div className="flex items-center space-x-6 mb-8 border-b-2 border-pink-50 pb-8">
                                 <div className="flex flex-col">
                                     {product.discount > 0 && (
-                                        <span className="text-gray-400 text-sm font-bold line-through">
+                                        <span className="text-gray-400 text-sm font-bold line-through" data-testid="product-old-price">
                                             ${product.price.toLocaleString()}
                                         </span>
                                     )}
-                                    <span className="text-5xl font-display font-black text-primary-dark">
+                                    <span className="text-5xl font-display font-black text-primary-dark" data-testid="product-price">
                                         ${(product.price * (1 - (product.discount || 0) / 100)).toLocaleString()}
                                     </span>
                                 </div>
@@ -176,8 +176,8 @@ const ProductDetail = () => {
                             {/* Variations */}
                             {product.variations && product.variations.length > 0 && (
                                 <div className="mb-8">
-                                    <h3 className="text-sm font-bold uppercase text-gray-500 mb-3">Elige tu favorito:</h3>
-                                    <div className="flex flex-wrap gap-3">
+                                    <h3 id="variaciones-titulo" className="text-sm font-bold uppercase text-gray-500 mb-3">Elige tu favorito:</h3>
+                                    <div className="flex flex-wrap gap-3" role="group" aria-labelledby="variaciones-titulo">
                                         {/* Flatten and split variations just in case backend data is mixed */}
                                         {product.variations
                                             .flatMap(v => v.split(','))
@@ -199,7 +199,7 @@ const ProductDetail = () => {
                             {/* Stock Info */}
                             <div className="mb-6 flex items-center gap-2">
                                 <span className="text-secondary font-bold text-sm">Disponibilidad:</span>
-                                <span className={`px-3 py-1 rounded-full text-xs font-bold ${product.stock > 0 ? 'bg-green-50 text-green-500' : 'bg-red-50 text-red-500'}`}>
+                                <span data-testid="product-stock" className={`px-3 py-1 rounded-full text-xs font-bold ${product.stock > 0 ? 'bg-green-50 text-green-500' : 'bg-red-50 text-red-500'}`}>
                                     {product.stock > 0 ? `${product.stock} unidades en stock` : 'Agotado'}
                                 </span>
                             </div>
@@ -207,9 +207,9 @@ const ProductDetail = () => {
                             {/* Actions */}
                             <div className="flex flex-col sm:flex-row gap-4 mb-10">
                                 <div className="flex items-center border-2 border-pink-100 bg-white rounded-full w-max shadow-sm">
-                                    <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="p-4 hover:text-primary transition-colors"><Minus className="w-4 h-4" /></button>
-                                    <span className="px-4 font-bold font-display text-xl">{quantity}</span>
-                                    <button onClick={() => setQuantity(quantity + 1)} className="p-4 hover:text-primary transition-colors"><Plus className="w-4 h-4" /></button>
+                                    <button onClick={() => setQuantity(Math.max(1, quantity - 1))} aria-label="Disminuir cantidad" className="p-4 hover:text-primary transition-colors"><Minus className="w-4 h-4" /></button>
+                                    <span className="px-4 font-bold font-display text-xl" data-testid="product-quantity">{quantity}</span>
+                                    <button onClick={() => setQuantity(quantity + 1)} aria-label="Aumentar cantidad" className="p-4 hover:text-primary transition-colors"><Plus className="w-4 h-4" /></button>
                                 </div>
                                 <button
                                     onClick={() => {
@@ -224,6 +224,8 @@ const ProductDetail = () => {
                                 </button>
                                 <button
                                     onClick={handleToggleFavorite}
+                                    aria-label={isFavorite ? 'Quitar de favoritos' : 'Agregar a favoritos'}
+                                    aria-pressed={isFavorite}
                                     className={`w-14 h-14 rounded-full border-2 flex items-center justify-center transition-all ${isFavorite ? 'bg-primary border-primary text-white shadow-lg' : 'border-pink-100 text-pink-300 hover:bg-pink-50 hover:text-primary'}`}
                                 >
                                     <Heart className={`w-6 h-6 ${isFavorite ? 'fill-white' : ''}`} />

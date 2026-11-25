@@ -93,8 +93,8 @@ const ProductsTab = ({
                                     </td>
                                     <td className="p-6"><span className="bg-gray-50 text-gray-500 border border-gray-100 px-3 py-1 rounded-full text-[10px] uppercase font-bold tracking-wide">{product.category}</span></td>
                                     <td className="p-6 flex space-x-2">
-                                        <button onClick={() => handleEditClick(product)} className="p-2 hover:bg-primary hover:text-white text-gray-400 transition-colors rounded-xl"><Edit className="w-4 h-4" /></button>
-                                        <button onClick={() => handleDeleteProduct(product._id)} className="p-2 hover:bg-red-400 hover:text-white text-gray-400 transition-colors rounded-xl"><Trash2 className="w-4 h-4" /></button>
+                                        <button onClick={() => handleEditClick(product)} aria-label={`Editar ${product.name}`} className="p-2 hover:bg-primary hover:text-white text-gray-400 transition-colors rounded-xl"><Edit className="w-4 h-4" /></button>
+                                        <button onClick={() => handleDeleteProduct(product._id)} aria-label={`Eliminar ${product.name}`} className="p-2 hover:bg-red-400 hover:text-white text-gray-400 transition-colors rounded-xl"><Trash2 className="w-4 h-4" /></button>
                                     </td>
                                 </tr>
                             ))}

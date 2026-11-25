@@ -14,39 +14,42 @@ const ProductModal = ({
         >
             <motion.div
                 initial={{ y: "100%" }} animate={{ y: 0 }}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="producto-modal-titulo"
                 className="bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-t-[2rem] sm:rounded-[2.5rem] p-8 relative shadow-2xl"
             >
-                <button onClick={() => setShowProductModal(false)} className="absolute top-6 right-6 p-2 hover:bg-gray-100 rounded-full transition-colors"><X className="w-6 h-6 text-gray-400" /></button>
-                <h2 className="text-2xl font-display font-black text-secondary mb-1">{productMode === 'create' ? 'Nuevo Producto' : 'Editar Producto'}</h2>
+                <button onClick={() => setShowProductModal(false)} aria-label="Cerrar formulario de producto" className="absolute top-6 right-6 p-2 hover:bg-gray-100 rounded-full transition-colors"><X className="w-6 h-6 text-gray-400" /></button>
+                <h2 id="producto-modal-titulo" className="text-2xl font-display font-black text-secondary mb-1">{productMode === 'create' ? 'Nuevo Producto' : 'Editar Producto'}</h2>
                 <p className="text-gray-400 text-sm font-medium mb-6">Completa los detalles de tu cosita maravillosa.</p>
 
                 <form onSubmit={handleProductSubmit} className="space-y-5">
                     <div className="grid grid-cols-2 gap-5">
                         <div className="space-y-1">
-                            <label className="text-xs font-bold text-gray-400 ml-2">Nombre</label>
-                            <input required value={productForm.name} onChange={e => setProductForm({ ...productForm, name: e.target.value })} className="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 font-bold text-gray-600 focus:bg-white focus:border-primary focus:outline-none transition-all" />
+                            <label htmlFor="producto-nombre" className="text-xs font-bold text-gray-400 ml-2">Nombre</label>
+                            <input id="producto-nombre" required value={productForm.name} onChange={e => setProductForm({ ...productForm, name: e.target.value })} className="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 font-bold text-gray-600 focus:bg-white focus:border-primary focus:outline-none transition-all" />
                         </div>
                         <div className="space-y-1">
-                            <label className="text-xs font-bold text-gray-400 ml-2">Precio</label>
-                            <input required type="number" value={productForm.price} onChange={e => setProductForm({ ...productForm, price: e.target.value })} className="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 font-bold text-gray-600 focus:bg-white focus:border-primary focus:outline-none transition-all" />
+                            <label htmlFor="producto-precio" className="text-xs font-bold text-gray-400 ml-2">Precio</label>
+                            <input id="producto-precio" required type="number" value={productForm.price} onChange={e => setProductForm({ ...productForm, price: e.target.value })} className="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 font-bold text-gray-600 focus:bg-white focus:border-primary focus:outline-none transition-all" />
                         </div>
                     </div>
                     <div className="grid grid-cols-2 gap-5">
                         <div className="space-y-1">
-                            <label className="text-xs font-bold text-gray-400 ml-2">Categoría</label>
-                            <select value={productForm.category} onChange={e => setProductForm({ ...productForm, category: e.target.value })} className="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 font-bold text-gray-600 focus:bg-white focus:border-primary focus:outline-none transition-all appearance-none cursor-pointer">
+                            <label htmlFor="producto-categoria" className="text-xs font-bold text-gray-400 ml-2">Categoría</label>
+                            <select id="producto-categoria" value={productForm.category} onChange={e => setProductForm({ ...productForm, category: e.target.value })} className="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 font-bold text-gray-600 focus:bg-white focus:border-primary focus:outline-none transition-all appearance-none cursor-pointer">
                                 <option value="">Seleccionar...</option>
                                 {categories.map(c => <option key={c._id} value={c.name}>{c.name}</option>)}
                             </select>
                         </div>
                         <div className="space-y-1">
-                            <label className="text-xs font-bold text-gray-400 ml-2">Stock</label>
-                            <input required type="number" value={productForm.stock} onChange={e => setProductForm({ ...productForm, stock: e.target.value })} className="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 font-bold text-gray-600 focus:bg-white focus:border-primary focus:outline-none transition-all" />
+                            <label htmlFor="producto-stock" className="text-xs font-bold text-gray-400 ml-2">Stock</label>
+                            <input id="producto-stock" required type="number" value={productForm.stock} onChange={e => setProductForm({ ...productForm, stock: e.target.value })} className="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 font-bold text-gray-600 focus:bg-white focus:border-primary focus:outline-none transition-all" />
                         </div>
                     </div>
                     <div className="space-y-1">
-                        <label className="text-xs font-bold text-gray-400 ml-2">Descripción</label>
-                        <textarea value={productForm.description} onChange={e => setProductForm({ ...productForm, description: e.target.value })} className="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 font-bold text-gray-600 focus:bg-white focus:border-primary focus:outline-none transition-all" rows="3" />
+                        <label htmlFor="producto-descripcion" className="text-xs font-bold text-gray-400 ml-2">Descripción</label>
+                        <textarea id="producto-descripcion" value={productForm.description} onChange={e => setProductForm({ ...productForm, description: e.target.value })} className="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 font-bold text-gray-600 focus:bg-white focus:border-primary focus:outline-none transition-all" rows="3" />
                     </div>
 
                     <div className="grid grid-cols-2 gap-5">
@@ -55,8 +58,8 @@ const ProductModal = ({
                             <input type="number" value={productForm.discount} onChange={e => setProductForm({ ...productForm, discount: e.target.value })} className="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 font-bold text-gray-600 focus:bg-white focus:border-primary focus:outline-none transition-all" />
                         </div>
                         <div className="space-y-1">
-                            <label className="text-xs font-bold text-gray-400 ml-2">Variaciones</label>
-                            <input type="text" placeholder="Ej: Rojo, Azul" value={productForm.variations} onChange={e => setProductForm({ ...productForm, variations: e.target.value })} className="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 font-bold text-gray-600 focus:bg-white focus:border-primary focus:outline-none transition-all" />
+                            <label htmlFor="producto-variaciones" className="text-xs font-bold text-gray-400 ml-2">Variaciones</label>
+                            <input id="producto-variaciones" type="text" placeholder="Ej: Rojo, Azul" value={productForm.variations} onChange={e => setProductForm({ ...productForm, variations: e.target.value })} className="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 font-bold text-gray-600 focus:bg-white focus:border-primary focus:outline-none transition-all" />
                         </div>
                     </div>
 

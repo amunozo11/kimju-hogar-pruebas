@@ -32,6 +32,9 @@ const CartDrawer = () => {
                         animate={{ x: 0 }}
                         exit={{ x: '100%' }}
                         transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Mi Carrito"
                         className="fixed right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl z-[101] flex flex-col"
                     >
                         {/* Header */}
@@ -47,6 +50,7 @@ const CartDrawer = () => {
                             </div>
                             <button
                                 onClick={() => setIsCartOpen(false)}
+                                aria-label="Cerrar carrito"
                                 className="p-2 hover:bg-gray-100 rounded-full transition-colors"
                             >
                                 <X className="w-6 h-6 text-gray-400" />
@@ -57,7 +61,7 @@ const CartDrawer = () => {
                         <div className="flex-1 overflow-y-auto p-6 space-y-6">
                             {cart.length > 0 ? (
                                 cart.map((item, idx) => (
-                                    <div key={`${item._id}-${item.selectedVariation}`} className="flex gap-4 group">
+                                    <div key={`${item._id}-${item.selectedVariation}`} className="flex gap-4 group" data-testid="cart-item">
                                         <div className="w-24 h-24 bg-gray-50 rounded-2xl overflow-hidden border border-pink-50 flex-shrink-0">
                                             <img
                                                 src={item.image}
@@ -73,6 +77,7 @@ const CartDrawer = () => {
                                                 <h3 className="font-bold text-secondary text-sm truncate pr-2" title={item.name}>{item.name}</h3>
                                                 <button
                                                     onClick={() => removeFromCart(item._id, item.selectedVariation)}
+                                                    aria-label={`Eliminar ${item.name}`}
                                                     className="text-gray-300 hover:text-red-400 p-1 transition-colors"
                                                 >
                                                     <Trash2 className="w-4 h-4" />
@@ -87,13 +92,15 @@ const CartDrawer = () => {
                                                 <div className="flex items-center border border-gray-100 rounded-full p-1 gap-3 sm:gap-4 bg-gray-50">
                                                     <button
                                                         onClick={() => updateQuantity(item._id, item.selectedVariation, -1)}
+                                                        aria-label="Disminuir cantidad"
                                                         className="p-1 hover:text-primary transition-colors"
                                                     >
                                                         <Minus className="w-3 h-3" />
                                                     </button>
-                                                    <span className="font-bold text-xs">{item.quantity}</span>
+                                                    <span className="font-bold text-xs" data-testid="cart-item-quantity">{item.quantity}</span>
                                                     <button
                                                         onClick={() => updateQuantity(item._id, item.selectedVariation, 1)}
+                                                        aria-label="Aumentar cantidad"
                                                         className="p-1 hover:text-primary transition-colors"
                                                     >
                                                         <Plus className="w-3 h-3" />
@@ -128,7 +135,7 @@ const CartDrawer = () => {
                             <div className="p-6 bg-gray-50 border-t-2 border-pink-50 space-y-4">
                                 <div className="flex justify-between items-center text-secondary">
                                     <span className="font-bold">Subtotal:</span>
-                                    <span className="text-2xl font-black text-primary">${getCartTotal().toLocaleString()}</span>
+                                    <span className="text-2xl font-black text-primary" data-testid="cart-subtotal">${getCartTotal().toLocaleString()}</span>
                                 </div>
                                 <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider text-center">
                                     Envío calculado al finalizar compra 🚛

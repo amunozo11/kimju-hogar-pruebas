@@ -312,7 +312,7 @@ const Checkout = () => {
 
                     {/* Order Summary */}
                     <div>
-                        <div className="bg-white border border-pink-100 p-8 rounded-[2.5rem] shadow-lg sticky top-32">
+                        <div className="bg-white border border-pink-100 p-8 rounded-[2.5rem] shadow-lg sticky top-32" data-testid="checkout-summary">
                             <h3 className="text-xl font-display font-black text-secondary uppercase mb-6 flex items-center gap-2">
                                 <CreditCard className="w-5 h-5 text-primary" /> Tu Orden
                             </h3>

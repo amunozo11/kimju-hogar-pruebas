@@ -72,7 +72,7 @@ const Register = () => {
                     </div>
 
                     {error && (
-                        <div className="mb-6 p-4 bg-red-50 border-2 border-red-100 rounded-2xl flex items-center space-x-3 text-red-500 text-sm font-bold">
+                        <div role="alert" className="mb-6 p-4 bg-red-50 border-2 border-red-100 rounded-2xl flex items-center space-x-3 text-red-500 text-sm font-bold">
                             <AlertCircle className="w-5 h-5 flex-shrink-0" />
                             <span>{error}</span>
                         </div>

@@ -129,6 +129,7 @@ const Navbar = () => {
 
                             <div className="hidden lg:flex items-center space-x-0 bg-pink-50 border-2 border-pink-100 rounded-full group focus-within:border-primary transition-all shadow-inner relative">
                                 <select
+                                    aria-label="Categoría de búsqueda"
                                     className="bg-transparent border-none outline-none text-[10px] font-black uppercase text-primary-dark pl-4 pr-2 cursor-pointer hover:text-primary transition-colors h-full"
                                     value={selectedCategory}
                                     onChange={(e) => setSelectedCategory(e.target.value)}
@@ -141,6 +142,7 @@ const Navbar = () => {
                                     <Search className="w-4 h-4 text-primary" />
                                     <input
                                         type="text"
+                                        aria-label="Buscar productos"
                                         placeholder="Buscar cositas..."
                                         className="bg-transparent border-none outline-none text-sm font-medium text-gray-600 placeholder:text-pink-300 w-32 focus:w-48 transition-all ml-2"
                                         value={searchQuery}
@@ -161,6 +163,7 @@ const Navbar = () => {
                                             initial={{ opacity: 0, y: 10 }}
                                             animate={{ opacity: 1, y: 0 }}
                                             exit={{ opacity: 0, y: 10 }}
+                                            data-testid="search-suggestions"
                                             className="absolute top-full left-0 right-0 mt-2 bg-white border border-pink-100 rounded-2xl shadow-xl overflow-hidden z-[100]"
                                         >
                                             <div className="p-2">
@@ -201,7 +204,12 @@ const Navbar = () => {
 
                             {user ? (
                                 <div className="flex items-center space-x-4">
-                                    <Link to={user.role === 'admin' ? "/admin" : "/profile"} className="relative group">
+                                    <Link
+                                        to={user.role === 'admin' ? "/admin" : "/profile"}
+                                        className="relative group"
+                                        data-testid="user-menu"
+                                        aria-label={user.role === 'admin' ? 'Panel de administración' : `Mi cuenta (${user.name})`}
+                                    >
                                         <motion.div
                                             whileHover={{ scale: 1.1 }}
                                             className="w-10 h-10 bg-primary-light text-primary-dark rounded-full flex items-center justify-center font-bold font-display border-2 border-white shadow-md group-hover:bg-primary group-hover:text-white transition-all"
@@ -225,9 +233,10 @@ const Navbar = () => {
 
                             {/* Cart Toggle */}
                             <div className="relative group p-2">
-                                <button onClick={() => setIsCartOpen(true)} className="relative">
+                                <button onClick={() => setIsCartOpen(true)} className="relative" data-testid="cart-button" aria-label={`Abrir carrito, ${getCartCount()} productos`}>
                                     <ShoppingBag className="w-6 h-6 text-gray-500 group-hover:text-primary transition-colors" />
                                     <motion.span
+                                        data-testid="cart-count"
                                         initial={{ scale: 0 }}
                                         animate={{ scale: 1 }}
                                         className="absolute -top-2 -right-2 bg-primary text-white text-[10px] font-bold h-5 w-5 flex items-center justify-center rounded-full border-2 border-white shadow-sm"
@@ -240,7 +249,7 @@ const Navbar = () => {
 
                         {/* Mobile Toggle */}
                         <div className="md:hidden">
-                            <button onClick={() => setIsOpen(!isOpen)} className="text-primary p-2 bg-pink-50 rounded-full">
+                            <button onClick={() => setIsOpen(!isOpen)} className="text-primary p-2 bg-pink-50 rounded-full" aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}>
                                 {isOpen ? <X /> : <Menu />}
                             </button>
                         </div>
