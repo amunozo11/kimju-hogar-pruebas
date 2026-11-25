@@ -1,0 +1,8 @@
+﻿# TDD - FASE VERDE  (2026-11-25 09:20:36)
+# Comando: cd backend; npx jest tests/unit/stock.test.js --verbose
+# Codigo de salida: 0
+Test Suites: 1 passed, 1 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        0.502 s, estimated 1 s
+Ran all test suites matching tests/unit/stock.test.js.
