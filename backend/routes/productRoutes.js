@@ -8,7 +8,9 @@ const {
     updateProduct
 } = require('../controllers/productController');
 const auth = require('../middleware/authMiddleware');
-// TODO: Add admin middleware check
+// DEF-01: crear, editar y borrar productos exige rol admin. Antes bastaba con
+// estar logueado, asi que cualquier cliente podia modificar el catalogo.
+const admin = require('../middleware/adminMiddleware');
 
 const multer = require('multer');
 const upload = multer({ dest: 'uploads/' });
@@ -25,9 +27,9 @@ router.use((req, res, next) => {
 router.get('/', getProducts);
 router.get('/:id', getProductById);
 router.get('/:id/similar', require('../controllers/productController').getSimilarProducts);
-router.post('/', auth, createProduct); // TODO: Add admin check
-router.put('/:id', auth, updateProduct); // New Update Route
-router.post('/batch', auth, upload.single('file'), uploadProducts); // New Bulk Route
-router.delete('/:id', auth, deleteProduct); // Needs admin check later
+router.post('/', auth, admin, createProduct);
+router.put('/:id', auth, admin, updateProduct);
+router.post('/batch', auth, admin, upload.single('file'), uploadProducts);
+router.delete('/:id', auth, admin, deleteProduct);
 
 module.exports = router;
