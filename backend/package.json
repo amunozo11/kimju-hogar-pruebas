@@ -6,7 +6,35 @@
   "scripts": {
     "start": "node index.js",
     "dev": "nodemon index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "jest",
+    "test:coverage": "jest --coverage"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "roots": [
+      "<rootDir>/tests/unit"
+    ],
+    "clearMocks": true,
+    "collectCoverageFrom": [
+      "config/payments.js",
+      "utils/orderFulfillment.js",
+      "utils/stock.js",
+      "services/panelSync.js",
+      "middleware/authMiddleware.js",
+      "middleware/adminMiddleware.js"
+    ],
+    "coverageDirectory": "<rootDir>/../reports/coverage",
+    "coverageReporters": [
+      "html",
+      "text",
+      "text-summary",
+      "json-summary"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "lines": 75
+      }
+    }
   },
   "repository": {
     "type": "git",
@@ -33,6 +61,8 @@
     "nodemailer": "^7.0.12"
   },
   "devDependencies": {
-    "nodemon": "^3.1.11"
+    "jest": "^30.5.2",
+    "nodemon": "^3.1.11",
+    "supertest": "^7.3.2"
   }
 }
