@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "Kimju Hogar - Login DDT",
+    "description": "Data Driven Testing del login: cada fila de postman/data/login-ddt.csv es una iteracion.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Umbrales de rendimiento del plan de pruebas: consultas < 500 ms, escrituras < 1000 ms.",
+          "const limite = pm.request.method === \"GET\" ? 500 : 1000;",
+          "pm.test(\"[Rendimiento] \" + pm.request.method + \" responde en menos de \" + limite + \" ms\", () => {",
+          "    pm.expect(pm.response.responseTime).to.be.below(limite);",
+          "});",
+          "pm.test(\"[Robustez] La API no responde 5xx\", () => pm.expect(pm.response.code).to.be.below(500));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Login con datos de {{caso}}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = Number(pm.iterationData.get(\"expectedStatus\"));",
+              "const caso = pm.iterationData.get(\"caso\");",
+              "pm.test(caso + \": responde \" + esperado, () => pm.response.to.have.status(esperado));",
+              "pm.test(caso + \": Content-Type JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "if (esperado === 200) {",
+              "    pm.test(caso + \": entrega token con el rol \" + pm.iterationData.get(\"expectedRole\"), () => {",
+              "        const payload = JSON.parse(atob(pm.response.json().token.split(\".\")[1]));",
+              "        pm.expect(payload.user.role).to.eql(pm.iterationData.get(\"expectedRole\"));",
+              "    });",
+              "} else {",
+              "    pm.test(caso + \": no entrega token y responde '\" + pm.iterationData.get(\"expectedMsg\") + \"'\", () => {",
+              "        pm.expect(pm.response.json()).to.not.have.property(\"token\");",
+              "        pm.expect(pm.response.json().msg).to.eql(pm.iterationData.get(\"expectedMsg\"));",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Auth-As",
+            "value": "none",
+            "description": "Lo consume el pre-request de la coleccion: admin | user | none"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

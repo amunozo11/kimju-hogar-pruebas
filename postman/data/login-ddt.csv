@@ -1,0 +1,7 @@
+caso,email,password,expectedStatus,expectedRole,expectedMsg
+Admin valido,admin@kimju.test,Admin#Prueba2026,200,admin,
+Cliente valido,cliente@kimju.test,Cliente#Prueba2026,200,user,
+Contrasena incorrecta,cliente@kimju.test,ClaveEquivocada1,400,,Invalid Credentials
+Correo no registrado,nadie@kimju.test,Cliente#Prueba2026,400,,Invalid Credentials
+Correo en mayusculas,CLIENTE@KIMJU.TEST,Cliente#Prueba2026,400,,Invalid Credentials
+Contrasena vacia,cliente@kimju.test,,400,,Invalid Credentials
