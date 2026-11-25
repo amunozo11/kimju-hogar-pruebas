@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { ShoppingBag, Heart } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { useState } from 'react';
 
@@ -13,22 +13,18 @@ const ProductCard = ({ product }) => {
     const secondaryImage = (product.images && product.images.length > 0) ? product.images[0] : null;
 
     return (
+        // Accesibilidad: la tarjeta ya no es un role="button" con botones dentro
+        // (axe: nested-interactive). El acceso por teclado y lector de pantalla
+        // es el enlace del nombre; el clic en el resto de la tarjeta se conserva
+        // para mouse.
         <div
+            data-testid="product-card"
             className="group block cursor-pointer h-full"
             onClick={() => navigate(`/product/${product._id}`)}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
             onFocus={() => setIsHovered(true)}
             onBlur={() => setIsHovered(false)}
-            tabIndex="0"
-            role="button"
-            aria-label={`Ver detalles de ${product.name}`}
-            onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    navigate(`/product/${product._id}`);
-                }
-            }}
         >
             <div className="card-kawaii h-full flex flex-col relative bg-white transition-all duration-300 hover:shadow-xl">
                 <div className="relative aspect-[4/5] overflow-hidden bg-gray-50 p-4 rounded-b-3xl">
@@ -102,7 +98,13 @@ const ProductCard = ({ product }) => {
                     </div>
 
                     <h3 className="text-lg font-bold text-secondary leading-tight mb-2 group-hover:text-primary transition-colors line-clamp-2">
-                        {product.name}
+                        <Link
+                            to={`/product/${product._id}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="focus:outline-none focus-visible:ring-4 focus-visible:ring-pink-200 rounded-md"
+                        >
+                            {product.name}
+                        </Link>
                     </h3>
 
                     <div className="mt-auto flex items-center justify-between">

@@ -70,13 +70,14 @@ const Footer = () => {
                                 />
                                 <input
                                     type="email"
+                                    aria-label="Tu correo para el boletín"
                                     placeholder="email@ejemplo.com"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     className="bg-white/10 border border-white/20 rounded-full px-4 py-2 text-xs text-white placeholder:text-pink-100/50 focus:outline-none focus:bg-white/20 focus:border-pink-200 transition-all w-full"
                                     required
                                 />
-                                <button type="submit" className="bg-pink-500 hover:bg-pink-400 text-white rounded-full p-2 transition-colors absolute right-1 top-0 bottom-0 my-auto h-8 w-8 flex items-center justify-center">
+                                <button type="submit" aria-label="Suscribirme al boletín" className="bg-pink-500 hover:bg-pink-400 text-white rounded-full p-2 transition-colors absolute right-1 top-0 bottom-0 my-auto h-8 w-8 flex items-center justify-center">
                                     <Send className="w-3 h-3" />
                                 </button>
                             </form>
@@ -111,11 +112,12 @@ const Footer = () => {
                         <h4 className="font-display font-bold text-xl mb-6 text-white border-b-2 border-white/20 pb-2 inline-block">Síguenos</h4>
                         <div className="flex space-x-4">
                             {[
-                                { Icon: Instagram, color: 'hover:text-pink-500', url: 'https://www.instagram.com/kimju_hogar/' },
-                                { Icon: MessageCircle, color: 'hover:text-green-500', url: 'https://wa.me/573146757580' },
-                            ].map(({ Icon, color, url }, idx) => (
+                                { Icon: Instagram, color: 'hover:text-pink-500', url: 'https://www.instagram.com/kimju_hogar/', label: 'Instagram de Kimju Hogar' },
+                                { Icon: MessageCircle, color: 'hover:text-green-500', url: 'https://wa.me/573146757580', label: 'WhatsApp de Kimju Hogar' },
+                            ].map(({ Icon, color, url, label }, idx) => (
                                 <motion.a
                                     key={idx}
+                                    aria-label={label}
                                     whileHover={{ y: -8, scale: 1.15 }}
                                     whileTap={{ scale: 0.9 }}
                                     href={url}
