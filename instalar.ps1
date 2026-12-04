@@ -26,12 +26,19 @@ function Install-KimjuPruebas {
         [string]$Modo = $(if ($env:KIMJU_MODO) { $env:KIMJU_MODO } else { 'completo' })
     )
 
-    $ErrorActionPreference = 'Stop'
+    # 'Continue' y no 'Stop': git, npm y npx escriben progreso en stderr, y
+    # PowerShell 5.1 lo convierte en error si la salida esta redirigida. Los
+    # comandos externos se juzgan por su codigo de salida (ver Ejecutar).
+    $ErrorActionPreference = 'Continue'
     $REPO = 'https://github.com/amunozo11/kimju-hogar-pruebas.git'
     $reloj = [Diagnostics.Stopwatch]::StartNew()
 
     function Paso($texto) { Write-Host "`n>> $texto" -ForegroundColor Magenta }
     function Listo($texto) { Write-Host "   OK $texto" -ForegroundColor Green }
+    function Ejecutar([string]$programa, [string[]]$argumentos, [string]$queHace) {
+        & $programa @argumentos 2>&1 | ForEach-Object { "   $_" } | Select-Object -Last 3
+        if ($LASTEXITCODE -ne 0) { throw "Fallo: $queHace (codigo $LASTEXITCODE)" }
+    }
     function Refrescar-Path {
         $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
     }
@@ -61,12 +68,12 @@ function Install-KimjuPruebas {
     # 2) Codigo ----------------------------------------------------------------
     Paso "2/5 Codigo en $Destino"
     if (Test-Path (Join-Path $Destino '.git')) {
-        git -C $Destino pull --ff-only
+        Ejecutar 'git' @('-C', $Destino, 'pull', '--ff-only') 'actualizar el repositorio'
         Listo 'Repositorio actualizado'
     } elseif (Test-Path (Join-Path $Destino 'scripts\ejecutar-todo.js')) {
         Listo 'Se usa la carpeta existente (descargada como ZIP)'
     } else {
-        git clone $REPO $Destino
+        Ejecutar 'git' @('clone', '--quiet', $REPO, $Destino) 'clonar el repositorio'
         Listo 'Repositorio clonado'
     }
     Set-Location $Destino
@@ -93,11 +100,10 @@ function Install-KimjuPruebas {
 
     # 4) Navegador y MongoDB ---------------------------------------------------
     Paso '4/5 Chromium de Playwright y MongoDB en memoria'
-    cmd /c "npx playwright install chromium 2>&1" | Select-Object -Last 2
-    if ($LASTEXITCODE -ne 0) { throw 'No se pudo instalar Chromium de Playwright' }
-    Listo 'Chromium'
-    node -e "require('mongodb-memory-server').MongoMemoryServer.create().then(m=>m.stop()).then(()=>console.log('   OK MongoDB en memoria listo'))"
-    if ($LASTEXITCODE -ne 0) { throw 'No se pudo preparar MongoDB en memoria' }
+    Ejecutar 'cmd' @('/c', 'npx playwright install chromium') 'instalar Chromium de Playwright'
+    Listo 'Chromium de Playwright'
+    Ejecutar 'node' @('-e', 'require(''mongodb-memory-server'').MongoMemoryServer.create().then(m=>m.stop())') 'preparar MongoDB en memoria'
+    Listo 'MongoDB en memoria'
 
     Write-Host ("`nInstalacion terminada en {0:N0} s." -f $reloj.Elapsed.TotalSeconds) -ForegroundColor Green
 
@@ -107,11 +113,17 @@ function Install-KimjuPruebas {
         return
     }
     Paso "5/5 Corriendo todas las pruebas (modo $Modo)"
-    $extra = if ($Modo -eq 'rapido') { '--rapido' } else { '' }
-    node scripts/ejecutar-todo.js $extra --abrir
+    $argumentos = @('scripts/ejecutar-todo.js', '--abrir')
+    if ($Modo -eq 'rapido') { $argumentos += '--rapido' }
+    & node @argumentos
     $codigo = $LASTEXITCODE
     Write-Host ("`nTiempo total (instalacion + pruebas): {0:N0} s" -f $reloj.Elapsed.TotalSeconds) -ForegroundColor Cyan
     if ($codigo -ne 0) { Write-Host 'Alguna etapa fallo: revisa reports\index.html' -ForegroundColor Red }
 }
 
-Install-KimjuPruebas
+try {
+    Install-KimjuPruebas
+} catch {
+    Write-Host "`nERROR: $($_.Exception.Message)" -ForegroundColor Red
+    Write-Host 'Revisa el mensaje de arriba y vuelve a ejecutar el comando: retoma donde quedo.' -ForegroundColor Yellow
+}
