@@ -54,6 +54,16 @@ npm run test:rapido    # sin Lighthouse ni segundo navegador                    
 corre las unitarias mientras arrancan los servidores. Opciones del instalador:
 `$env:KIMJU_DESTINO` (carpeta) y `$env:KIMJU_MODO = 'rapido' | 'completo' | 'ninguno'`.
 
+Tiempos medidos desde un clon limpio en Windows 10 (4 de diciembre de 2026):
+instalación **212 s** (con la caché de npm ya poblada; en un PC nuevo hay que descargar
+más, unos 400 MB entre dependencias, Chromium y MongoDB) y pruebas **162 s**, con todas
+las etapas en verde.
+
+> Los puntajes de rendimiento de Lighthouse varían de una corrida a otra según la carga
+> del equipo, porque el perfil móvil simula una CPU 4 veces más lenta. Para el informe,
+> corre `npm run lighthouse` con el equipo libre. Los valores reportados están en
+> `reports/lighthouse/resumen.md`.
+
 ## Requisitos (instalación manual)
 
 - Node.js 20 o superior y npm
