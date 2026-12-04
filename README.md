@@ -20,19 +20,53 @@ online **Kimju Hogar** (React + Express + MongoDB).
 | Accesibilidad | @axe-core/playwright | 5 pruebas en 4 páginas | `npm run test:a11y` |
 | Rendimiento | Lighthouse | 3 páginas | `npm run lighthouse` |
 
-## Requisitos
+## ⚡ Instalar y correr todo en otro PC (un solo comando)
+
+**Windows 10/11.** Abre PowerShell y pega:
+
+```powershell
+irm https://raw.githubusercontent.com/amunozo11/kimju-hogar-pruebas/main/instalar.ps1 | iex
+```
+
+**macOS / Linux:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/amunozo11/kimju-hogar-pruebas/main/instalar.sh | bash
+```
+
+Sin intervención:
+
+1. Instala **Git** y **Node.js LTS** con winget si faltan (en Windows).
+2. Clona el repo en el Escritorio, o lo actualiza si ya existe.
+3. Instala las dependencias de raíz, backend y frontend **en paralelo**.
+4. Descarga Chromium de Playwright y el binario de MongoDB en memoria.
+5. Corre **todas** las suites y abre `reports/index.html` con el tablero de resultados.
+
+¿Ya tienes la carpeta (clonada o en ZIP)? Doble clic en **`INSTALAR.cmd`**. Para volver a
+correr las pruebas después: doble clic en **`EJECUTAR-PRUEBAS.cmd`**, o:
+
+```bash
+npm run test:todo      # todo: unitarias, API, E2E (2 navegadores), IA, axe y Lighthouse  (~3 min)
+npm run test:rapido    # sin Lighthouse ni segundo navegador                             (~1,5 min)
+```
+
+`test:todo` levanta la API y el frontend **una sola vez** para todas las suites, y
+corre las unitarias mientras arrancan los servidores. Opciones del instalador:
+`$env:KIMJU_DESTINO` (carpeta) y `$env:KIMJU_MODO = 'rapido' | 'completo' | 'ninguno'`.
+
+## Requisitos (instalación manual)
 
 - Node.js 20 o superior y npm
 - Git
 - Windows, macOS o Linux. En Windows, el segundo navegador local es **Microsoft Edge** (ver `docs/defectos.md`, OBS-01). En CI se usa Firefox.
 
-## Ejecutar desde cero
-
 ```bash
 git clone https://github.com/amunozo11/kimju-hogar-pruebas.git
 cd kimju-hogar-pruebas
-npm run setup          # dependencias de raíz, backend y frontend + navegadores de Playwright
+npm run setup          # npm ci en raíz, backend y frontend + Chromium de Playwright
 ```
+
+Suites por separado:
 
 ```bash
 npm run test:unit      # Jest con cobertura      -> reports/coverage/index.html

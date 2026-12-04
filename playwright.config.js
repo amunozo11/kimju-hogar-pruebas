@@ -69,13 +69,13 @@ module.exports = defineConfig({
         {
             command: 'npm run server:test',
             url: 'http://127.0.0.1:5000/__test__/health',
-            reuseExistingServer: !CI,
+            reuseExistingServer: !CI || !!process.env.PW_REUSE,
             timeout: 180_000,
         },
         {
             command: 'npm run serve:front',
             url: WEB,
-            reuseExistingServer: !CI,
+            reuseExistingServer: !CI || !!process.env.PW_REUSE,
             timeout: 240_000,
         },
     ],

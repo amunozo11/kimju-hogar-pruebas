@@ -4,7 +4,7 @@
   "private": true,
   "description": "Suite de pruebas automatizadas (unitarias, API, E2E, accesibilidad y rendimiento) de la tienda Kimju Hogar. Proyecto final - Ingenieria de Pruebas Automatizadas, UPC.",
   "scripts": {
-    "setup": "npm install && npm --prefix backend install && npm --prefix frontend install && npx playwright install chromium firefox",
+    "setup": "npm ci && npm ci --prefix backend && npm ci --prefix frontend && npx playwright install chromium",
     "server:test": "node scripts/test-server.js",
     "build:front": "node scripts/build-frontend.js",
     "test:unit": "npm --prefix backend run test:coverage",
@@ -22,7 +22,9 @@
     "lighthouse:run": "node scripts/lighthouse.js",
     "serve:all": "concurrently -k -n api,web \"npm:server:test\" \"npm:serve:front\"",
     "serve:front": "npm run build:front && npm --prefix frontend run preview -- --host 127.0.0.1 --port 4173 --strictPort",
-    "test:all": "npm run test:unit && npm run test:api && npm run test:e2e && npm run test:a11y",
+    "test:todo": "node scripts/ejecutar-todo.js",
+    "test:rapido": "node scripts/ejecutar-todo.js --rapido",
+    "test:all": "node scripts/ejecutar-todo.js",
     "informe:pdf": "node scripts/generar-informe-pdf.js"
   },
   "devDependencies": {

@@ -20,20 +20,15 @@ const META_RENDIMIENTO = 70;
 
 (async () => {
     const { default: lighthouse } = await import('lighthouse');
-    const chromeLauncher = await import('chrome-launcher');
 
     fs.mkdirSync(OUT, { recursive: true });
-    // En el equipo Windows de desarrollo los navegadores completos de
-    // Playwright no arrancan (error SxS, ver docs/defectos.md, OBS-01): ahi se
-    // usa Microsoft Edge. En CI (Linux) se usa el Chromium de Playwright.
-    const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
-    const navegador = process.env.LIGHTHOUSE_CHROME_PATH
-        || (process.platform === 'win32' && fs.existsSync(EDGE) ? EDGE : chromium.executablePath());
-    console.log(`[lighthouse] Navegador: ${navegador}`);
-    const chrome = await chromeLauncher.launch({
-        chromePath: navegador,
-        chromeFlags: ['--headless=new', '--no-sandbox', '--disable-gpu'],
-    });
+    // Lighthouse se conecta por CDP al Chromium que lanza Playwright: es el
+    // mismo binario que usan las E2E, funciona en Windows, macOS y Linux y no
+    // depende de Chrome o Edge instalados (ver docs/defectos.md, OBS-01).
+    const PUERTO = Number(process.env.LIGHTHOUSE_PORT || 9333);
+    const navegador = await chromium.launch({ args: [`--remote-debugging-port=${PUERTO}`] });
+    console.log(`[lighthouse] Chromium de Playwright ${navegador.version()} en el puerto ${PUERTO}`);
+    const chrome = { port: PUERTO, kill: () => navegador.close() };
 
     const filas = [];
     try {
