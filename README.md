@@ -1,7 +1,6 @@
 # Kimju Hogar · Pruebas automatizadas
 
-![Pruebas automatizadas](https://github.com/USUARIO/REPOSITORIO/actions/workflows/tests.yml/badge.svg)
-<!-- Reemplaza USUARIO/REPOSITORIO por el repo donde subas este proyecto. -->
+[![Pruebas automatizadas](https://github.com/amunozo11/kimju-hogar-pruebas/actions/workflows/tests.yml/badge.svg)](https://github.com/amunozo11/kimju-hogar-pruebas/actions/workflows/tests.yml)
 
 Proyecto final de **Ingeniería de Pruebas Automatizadas** (Universidad Popular del
 Cesar): plan, automatización, ejecución y reporte de las pruebas de la tienda
@@ -30,7 +29,7 @@ online **Kimju Hogar** (React + Express + MongoDB).
 ## Ejecutar desde cero
 
 ```bash
-git clone <url-del-repo> kimju-hogar-pruebas
+git clone https://github.com/amunozo11/kimju-hogar-pruebas.git
 cd kimju-hogar-pruebas
 npm run setup          # dependencias de raíz, backend y frontend + navegadores de Playwright
 ```

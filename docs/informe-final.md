@@ -10,7 +10,7 @@
 | **Proyecto** | Kimju Hogar, tienda online de hogar y decoración |
 | **Stack** | Frontend: React 18 + Vite · Backend: Node.js + Express 5 · Base de datos: MongoDB |
 | **Integrantes** | 1. _(completar)_  2. _(completar)_  3. _(completar)_  4. _(completar)_ |
-| **Repositorio** | _(completar con la URL del repo donde se suba este proyecto)_ |
+| **Repositorio** | https://github.com/amunozo11/kimju-hogar-pruebas |
 | **Fecha** | 25 de noviembre de 2026 |
 
 ## 2. Resumen ejecutivo
